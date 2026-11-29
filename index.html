@@ -12,7 +12,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap">
+<script src="js/tema-awal.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -54,8 +54,8 @@
   <section class="block" id="artis">
     <div class="wrap">
       <div class="head">
-        <h2 class="reveal">Pilih Artis</h2>
-        <p class="sub">Unofficial merch dari band &amp; musisi J-Rock, J-Pop, K-Pop, dan global.</p>
+        <h2 class="reveal" data-teks="artis.judul">Pilih Artis</h2>
+        <p class="sub" data-teks="artis.sub">Unofficial merch dari band &amp; musisi J-Rock, J-Pop, K-Pop, dan global.</p>
       </div>
       <div class="artists" id="artists"></div>
     </div>
@@ -81,21 +81,16 @@
 
   <section class="block" id="cara">
     <div class="wrap">
-      <div class="head"><h2 class="reveal">Cara Pesan</h2></div>
-      <ol class="steps">
-        <li class="step box reveal"><b>1</b><h3>Pilih merch</h3><p>Cari artis favoritmu, buka produk, lalu pilih varian dan ukuran.</p></li>
-        <li class="step box reveal"><b>2</b><h3>Masukkan keranjang</h3><p>Boleh campur ready stock dan pre-order dalam satu pesanan.</p></li>
-        <li class="step box reveal"><b>3</b><h3>Kirim ke WhatsApp</h3><p>Daftar pesanan otomatis tersusun jadi pesan WhatsApp ke admin.</p></li>
-        <li class="step box reveal"><b>4</b><h3>Bayar &amp; terima</h3><p>Admin kirim total + ongkir. Bayar transfer atau COD.</p></li>
-      </ol>
-      <p class="alt">Lebih suka checkout di marketplace? Produk ready stock juga ada di <a href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia tihistore</a>.</p>
+      <div class="head"><h2 class="reveal" data-teks="cara.judul">Cara Pesan</h2></div>
+      <ol class="steps" id="steps"></ol>
+      <p class="alt"><span data-teks="cara.catatan">Lebih suka checkout di marketplace? Produk ready stock juga ada di Tokopedia tihistore.</span> <a class="toko-link" href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Buka Tokopedia →</a></p>
     </div>
   </section>
 
   <section class="block" id="faq">
     <div class="wrap">
-      <div class="head"><h2 class="reveal">FAQ</h2></div>
-      <div class="faq">
+      <div class="head"><h2 class="reveal" data-teks="faq.judul">FAQ</h2></div>
+      <div class="faq" id="faqList">
         <details class="box"><summary>Apakah ini merch resmi?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Bukan. tihify menjual merch unofficial (fan-made) yang dibuat oleh fans untuk fans. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun.</p></div></div></details>
         <details class="box"><summary>Bagaimana sistem pre-order?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Produk berlabel PRE-ORDER diproduksi setelah periode PO ditutup. Jadwal tutup PO dan perkiraan pengiriman tertulis di halaman produk. Pembayaran dilakukan di awal saat konfirmasi pesanan.</p></div></div></details>
         <details class="box"><summary>Bahan kaosnya apa?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Umumnya 100% cotton combed 24s reaktif premium: adem, lembut, dan menyerap keringat. Detail bahan tiap produk tertulis di halaman produk.</p></div></div></details>
@@ -108,8 +103,8 @@
   <section class="block">
     <div class="wrap">
       <div class="cta reveal">
-        <h2>Request artis?<br>Chat admin!</h2>
-        <a class="btn" id="waCta" href="#" target="_blank" rel="noopener">Chat WhatsApp <span aria-hidden="true">→</span></a>
+        <h2 data-teks="cta.judul">Request artis? Chat admin!</h2>
+        <a class="btn" id="waCta" href="#" target="_blank" rel="noopener"><b data-teks="cta.tombol">Chat WhatsApp</b> <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -118,11 +113,11 @@
 <footer class="foot">
   <div class="wrap">
     <div class="f-row">
-      <span>© <span id="yr">2026</span> tihify</span>
+      <span>© <span id="yr">2026</span> <span data-teks-toko>tihify</span></span>
       <span>WhatsApp: <span class="sel" id="waText"></span></span>
-      <a href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia: tihistore</a>
+      <a class="toko-link" href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia</a>
     </div>
-    <p class="disclaimer">tihify menjual merchandise unofficial (fan-made). Semua nama artis, logo, dan karya terkait adalah milik pemiliknya masing-masing. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun.</p>
+    <p class="disclaimer" data-teks="disclaimer">tihify menjual merchandise unofficial (fan-made). Semua nama artis, logo, dan karya terkait adalah milik pemiliknya masing-masing. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun.</p>
   </div>
 </footer>
 
@@ -168,11 +163,16 @@
   </aside>
 </div>
 
+<!-- Pemutar lagu (diatur di /admin → Pengaturan & Tema → Lagu) -->
+<div class="music" id="music" hidden>
+  <div class="m-panel" id="mPanel" hidden></div>
+  <button class="m-btn" type="button" id="mBtn" aria-expanded="false" aria-controls="mPanel">
+    <span class="disc" aria-hidden="true"></span><span class="t" id="mLabel">Putar lagu</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data/produk.js"></script>
-<script src="data/produk-manual.js"></script>
-<script src="data/slides.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

@@ -1,33 +1,57 @@
 # tihify
 
-Website **tihify**: toko merch unofficial (fan-made) band & musisi J-Rock, J-Pop, K-Pop, dan global. Situs statis: HTML + CSS + JS, tanpa server dan tanpa build. Bisa di-hosting gratis di GitHub Pages atau Cloudflare Pages.
+Website **tihify**: toko merch unofficial (fan-made) band & musisi J-Rock, J-Pop, K-Pop, dan global.
+Situs statis (HTML + CSS + JS) di GitHub Pages. Isi website diedit lewat halaman **/admin**.
+
+Alamat: https://tihibeat-ui.github.io/tihify/ · Admin: https://tihibeat-ui.github.io/tihify/admin/
+
+## Halaman admin
+
+Admin memakai [Sveltia CMS](https://github.com/sveltia/sveltia-cms). Setiap **Save** = commit ke branch `main`, lalu website ter-update dalam ±1–2 menit (kadang sampai 10 menit karena cache).
+
+| Menu admin | Isi |
+|---|---|
+| Produk | Tambah/ubah/hapus produk, foto, varian & harga, pre-order, tampil/sembunyi |
+| Artis (kategori) | Daftar artis = kategori produk, urutan tampil, foto kategori |
+| Slide depan | Slider merch terbaru di halaman depan |
+| Teks halaman | Judul tab, Pilih Artis, Cara Pesan, FAQ, ajakan chat, disclaimer |
+| Pengaturan & Tema | Tema (4 pilihan), nama toko, WhatsApp, link Tokopedia, jenis merch, lagu |
+
+### Login pertama kali (sekali saja)
+
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Nama: `tihify-admin`. Expiration: sesuai kebutuhan (mis. 1 tahun).
+3. Repository access: **Only select repositories → tihify**.
+4. Permissions → Repository permissions → **Contents: Read and write**. Lainnya biarkan.
+5. Generate, salin token (hanya tampil sekali).
+6. Buka `/admin/` → **Sign In Using Access Token** → tempel token.
+
+Token = kunci admin. Jangan dibagikan atau ditaruh di repo. Bila bocor, hapus di halaman token GitHub lalu buat baru.
+
+### Coba tema tanpa menyimpan
+
+Tambahkan `?tema=pastel`, `?tema=mewah`, `?tema=minimalis`, atau `?tema=bold-pop` di belakang alamat website.
 
 ## Struktur
 
 | Path | Isi |
 |---|---|
-| `index.html` | Halaman utama |
-| `css/style.css` | Tema Bold Pop (warna & huruf di bagian `:root`) |
-| `js/app.js` | Slider, kategori artis, katalog, detail produk, keranjang, pesan WhatsApp. **Pengaturan toko (nomor WA) di bagian atas file.** |
-| `data/produk.js` | Data produk dari Tokopedia (dibuat otomatis, jangan diedit manual) |
-| `data/produk-manual.js` | Produk tambahan di luar Tokopedia: merch pre-order, hoodie, totebag, dll. |
-| `data/slides.js` | Slide halaman depan (merch terbaru / pre-order) |
-| `img/produk/` | Foto produk (WebP 800px) |
-| `tools/import-produk.py` | Impor ulang produk dari export Tokopedia/TikTok Shop Seller |
-| `design/` | Mockup tema yang dipilih |
+| `index.html` | Kerangka halaman |
+| `css/style.css` | 4 tema (token di bagian atas) |
+| `js/tema-awal.js` | Memasang tema & font sebelum halaman tampil |
+| `js/app.js` | Slider, kategori artis, katalog, detail produk, keranjang, WhatsApp, pemutar lagu |
+| `content/*.json` | Semua isi website (diedit lewat /admin) |
+| `img/produk/` | Foto produk & unggahan admin |
+| `admin/` | Halaman admin (Sveltia CMS) + `config.yml` |
+| `tools/import-produk.py` | Impor/sinkron produk dari export Tokopedia/TikTok Shop Seller |
 
-## Memperbarui produk
+## Sinkron dari Tokopedia
 
-1. Tokopedia Seller → Kelola produk → Tindakan sekaligus → Edit produk → unduh template (.zip).
-2. Ekstrak, lalu jalankan `python3 tools/import-produk.py <file1.xlsx> <file2.xlsx>`.
-3. Commit & push. Artis baru yang belum dikenal masuk genre "Lainnya"; tambahkan di daftar `GENRE` di skrip.
-
-## Menambah merch pre-order
-
-1. Unggah foto ke `img/produk/`.
-2. Tambahkan produk di `data/produk-manual.js` (ada contoh di file itu), isi `po` dengan keterangan pre-order.
-3. Tambahkan/ubah slide di `data/slides.js` supaya tampil di halaman depan.
+1. Seller Center → Kelola produk → Tindakan sekaligus → Edit produk → unduh template (.zip).
+2. Ekstrak, lalu `python3 tools/import-produk.py <file1.xlsx> <file2.xlsx>`.
+3. Produk lama diperbarui (nama, harga, foto, deskripsi); artis/jenis/pre-order/tampil hasil edit admin tetap. Produk baru masuk paling atas dengan tanda BARU.
+4. Commit & push.
 
 ## Coba di komputer
 
-Buka `index.html` langsung di browser, atau `python3 -m http.server 8000` lalu buka http://localhost:8000.
+`python3 -m http.server 8000` lalu buka http://localhost:8000 (isi diambil dengan `fetch`, jadi tidak bisa dibuka langsung sebagai file).

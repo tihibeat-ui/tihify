@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "judul": "tihify — Unofficial Merch J-Rock, J-Pop, K-Pop & Global",
+    "deskripsi": "Unofficial merch band & musisi favorit: L'Arc~en~Ciel, YOASOBI, One Ok Rock, the GazettE, aespa, dan lainnya. Ready stock & pre-order."
+  },
+  "artis": {
+    "judul": "Pilih Artis",
+    "sub": "Unofficial merch dari band & musisi J-Rock, J-Pop, K-Pop, dan global."
+  },
+  "katalog": {
+    "judul": "Semua Merch"
+  },
+  "cara": {
+    "judul": "Cara Pesan",
+    "langkah": [
+      {
+        "judul": "Pilih merch",
+        "teks": "Cari artis favoritmu, buka produk, lalu pilih varian dan ukuran."
+      },
+      {
+        "judul": "Masukkan keranjang",
+        "teks": "Boleh campur ready stock dan pre-order dalam satu pesanan."
+      },
+      {
+        "judul": "Kirim ke WhatsApp",
+        "teks": "Daftar pesanan otomatis tersusun jadi pesan WhatsApp ke admin."
+      },
+      {
+        "judul": "Bayar & terima",
+        "teks": "Admin kirim total + ongkir. Bayar transfer atau COD."
+      }
+    ],
+    "catatan": "Lebih suka checkout di marketplace? Produk ready stock juga ada di Tokopedia tihistore."
+  },
+  "faq": {
+    "judul": "FAQ",
+    "daftar": [
+      {
+        "tanya": "Apakah ini merch resmi?",
+        "jawab": "Bukan. tihify menjual merch unofficial (fan-made) yang dibuat oleh fans untuk fans. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun."
+      },
+      {
+        "tanya": "Bagaimana sistem pre-order?",
+        "jawab": "Produk berlabel PRE-ORDER diproduksi setelah periode PO ditutup. Jadwal tutup PO dan perkiraan pengiriman tertulis di halaman produk. Pembayaran dilakukan di awal saat konfirmasi pesanan."
+      },
+      {
+        "tanya": "Bahan kaosnya apa?",
+        "jawab": "Umumnya 100% cotton combed 24s reaktif premium: adem, lembut, dan menyerap keringat. Detail bahan tiap produk tertulis di halaman produk."
+      },
+      {
+        "tanya": "Bisa bayar di tempat (COD)?",
+        "jawab": "Bisa untuk produk ready stock, selama ekspedisi dan kota tujuan mendukung COD. Produk pre-order dibayar di awal."
+      },
+      {
+        "tanya": "Bisa pesan desain sendiri?",
+        "jawab": "Bisa. Pilih produk \"Custom Full Color 30s Combed\", lalu kirim desainmu ke WhatsApp admin."
+      }
+    ]
+  },
+  "cta": {
+    "judul": "Request artis? Chat admin!",
+    "tombol": "Chat WhatsApp"
+  },
+  "disclaimer": "tihify menjual merchandise unofficial (fan-made). Semua nama artis, logo, dan karya terkait adalah milik pemiliknya masing-masing. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun."
+}

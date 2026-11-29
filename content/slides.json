@@ -1,0 +1,44 @@
+{
+  "slides": [
+    {
+      "tampil": true,
+      "label": "J-ROCK LEGEND",
+      "artis": "L'Arc~en~Ciel",
+      "judul": "Over The L'Arc~en~Ciel",
+      "sub": "Desain dari film dokumenter 2015. Merch konser Jakarta 2027 segera hadir, pantau terus!",
+      "warna": "aksen1",
+      "foto": [],
+      "tombol": ""
+    },
+    {
+      "tampil": true,
+      "label": "NEW DROP",
+      "artis": "YOASOBI",
+      "judul": "Cover Art Series",
+      "sub": "Gunjou, Haruka, Halzion, The Book, dan desain cover art lainnya.",
+      "warna": "aksen2",
+      "foto": [],
+      "tombol": ""
+    },
+    {
+      "tampil": true,
+      "label": "TOUR MERCH",
+      "artis": "One Ok Rock",
+      "judul": "Luxury Disease Tour",
+      "sub": "Desain Asia Tour 2023 dan cover art Luxury Disease.",
+      "warna": "aksen4",
+      "foto": [],
+      "tombol": ""
+    },
+    {
+      "tampil": true,
+      "label": "K-POP",
+      "artis": "aespa",
+      "judul": "My World & Spicy",
+      "sub": "Merch aespa dengan pilihan warna dan ukuran lengkap.",
+      "warna": "aksen3",
+      "foto": [],
+      "tombol": ""
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "nama_toko": "tihify",
+  "whatsapp": "6285213650145",
+  "tokopedia": "https://www.tokopedia.com/tihistore",
+  "tema": "bold-pop",
+  "slide_detik": 6,
+  "jenis": [
+    {
+      "nama": "Kaos"
+    },
+    {
+      "nama": "Hoodie"
+    },
+    {
+      "nama": "Jaket"
+    },
+    {
+      "nama": "Totebag"
+    },
+    {
+      "nama": "Topi"
+    },
+    {
+      "nama": "Sticker"
+    },
+    {
+      "nama": "Poster"
+    },
+    {
+      "nama": "Gantungan kunci"
+    },
+    {
+      "nama": "Lainnya"
+    }
+  ],
+  "lagu": {
+    "tampil": true,
+    "judul": "Link",
+    "artis": "L'Arc~en~Ciel",
+    "url": ""
+  }
+}

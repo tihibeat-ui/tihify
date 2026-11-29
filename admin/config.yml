@@ -1,0 +1,261 @@
+# Konfigurasi halaman admin tihify (Sveltia CMS).
+# Setiap "Save" di admin = commit ke branch main → website ter-update ±1–2 menit.
+backend:
+  name: github
+  repo: tihibeat-ui/tihify
+  branch: main
+  commit_messages:
+    create: "Admin: tambah {{collection}} “{{slug}}”"
+    update: "Admin: ubah {{collection}} “{{slug}}”"
+    delete: "Admin: hapus {{collection}} “{{slug}}”"
+    uploadMedia: "Admin: unggah “{{path}}”"
+    deleteMedia: "Admin: hapus “{{path}}”"
+
+site_url: https://tihibeat-ui.github.io/tihify/
+display_url: https://tihibeat-ui.github.io/tihify/
+logo:
+  src: ../img/favicon.svg
+media_folder: img/produk
+public_folder: /img/produk
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1000
+          height: 1000
+
+collections:
+  # ------------------------------------------------------------------ PRODUK
+  - name: produk
+    label: Produk
+    icon: checkroom
+    description: Tambah, ubah, sembunyikan, atau hapus produk. Urutan di daftar = urutan tampil di website.
+    files:
+      - name: produk
+        label: Semua produk
+        file: content/produk.json
+        fields:
+          - name: produk
+            label: Produk
+            label_singular: produk
+            widget: list
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.nama}} · {{fields.artis}}{{fields.preorder | ternary(' · PRE-ORDER', '')}}"
+            fields:
+              - { name: id, label: "ID produk", widget: string, hint: "Unik, huruf kecil & tanda minus. Contoh: larc-jakarta-2027-tee. Jangan diubah untuk produk lama." , pattern: ['^[a-z0-9-]+$', 'Hanya huruf kecil, angka, dan tanda minus'] }
+              - { name: nama, label: "Nama produk", widget: string }
+              - name: artis
+                label: Artis (kategori)
+                widget: relation
+                collection: artis
+                file: artis
+                value_field: "artis.*.nama"
+                search_fields: ["artis.*.nama"]
+                display_fields: ["artis.*.nama"]
+                hint: "Artis baru? Tambahkan dulu di menu Artis (kategori)."
+              - name: jenis
+                label: Jenis merch
+                widget: relation
+                collection: pengaturan
+                file: pengaturan
+                value_field: "jenis.*.nama"
+                search_fields: ["jenis.*.nama"]
+                display_fields: ["jenis.*.nama"]
+              - { name: tampil, label: "Tampilkan di website", widget: boolean, default: true }
+              - { name: baru, label: "Tandai BARU", widget: boolean, default: false, required: false }
+              - { name: preorder, label: "Keterangan pre-order", widget: string, required: false, hint: "Isi bila produk PRE-ORDER, mis. 'PO ditutup 31 Jan 2027 · dikirim Maret 2027'. Kosongkan bila ready stock." }
+              - name: foto
+                label: Foto
+                label_singular: foto
+                widget: list
+                required: false
+                hint: "Foto pertama = foto utama. Disarankan persegi (1:1)."
+                field: { name: gambar, label: Gambar, widget: image }
+              - name: varian
+                label: Varian & harga
+                label_singular: varian
+                widget: list
+                summary: "{{fields.pilihan}} — Rp{{fields.harga}}"
+                hint: "Format pilihan: 'Ukuran' saja (mis. XL), atau 'Warna, Ukuran' (mis. Hitam, XL). Untuk 1 pilihan tulis 'One size'."
+                fields:
+                  - { name: pilihan, label: Pilihan, widget: string }
+                  - { name: harga, label: "Harga (Rp)", widget: number, value_type: int, min: 0 }
+              - { name: harga_coret, label: "Harga coret (Rp)", widget: number, value_type: int, min: 0, required: false, default: 0, hint: "Opsional. Tampil dicoret bila lebih tinggi dari harga termurah." }
+              - { name: deskripsi, label: Deskripsi, widget: text, required: false }
+              - { name: tokopedia, label: "Link Tokopedia", widget: string, required: false, hint: "Opsional. Tombol 'Beli di Tokopedia' hanya muncul bila diisi." }
+              - { name: sumber, label: Sumber, widget: hidden, default: manual }
+
+  # ------------------------------------------------------------------ ARTIS
+  - name: artis
+    label: Artis (kategori)
+    icon: groups
+    description: Daftar artis = kategori produk. Urutan di sini = urutan tampil di website.
+    files:
+      - name: artis
+        label: Daftar artis
+        file: content/artis.json
+        fields:
+          - name: artis
+            label: Artis
+            label_singular: artis
+            widget: list
+            collapsed: true
+            summary: "{{fields.nama}}"
+            fields:
+              - { name: nama, label: "Nama artis", widget: string, hint: "Mengganti nama artis? Ubah juga artis di produk-produknya." }
+              - { name: foto, label: "Foto kategori", widget: image, required: false, hint: "Opsional. Kosong = memakai foto produk pertama artis ini." }
+              - { name: keterangan, label: Keterangan, widget: string, required: false }
+
+  # ------------------------------------------------------------------ SLIDE
+  - name: slides
+    label: Slide depan
+    icon: view_carousel
+    description: Slider merch terbaru di bagian paling atas halaman.
+    files:
+      - name: slides
+        label: Slide
+        file: content/slides.json
+        fields:
+          - name: slides
+            label: Slide
+            label_singular: slide
+            widget: list
+            collapsed: true
+            summary: "{{fields.label}} · {{fields.artis}} · {{fields.judul}}"
+            fields:
+              - { name: tampil, label: "Tampilkan", widget: boolean, default: true }
+              - { name: label, label: "Label stiker", widget: string, hint: "Mis. PRE-ORDER, NEW DROP, RESTOCK. Label berisi 'PRE' menampilkan stempel 'PO DIBUKA!'." }
+              - name: artis
+                label: Artis
+                widget: relation
+                collection: artis
+                file: artis
+                value_field: "artis.*.nama"
+                search_fields: ["artis.*.nama"]
+                display_fields: ["artis.*.nama"]
+                hint: "Tombol slide membuka katalog artis ini."
+              - { name: judul, label: "Judul besar", widget: string }
+              - { name: sub, label: "Keterangan", widget: text, required: false }
+              - { name: tombol, label: "Teks tombol", widget: string, required: false, hint: "Kosong = 'Lihat merch <artis>'." }
+              - name: warna
+                label: Warna latar
+                widget: select
+                default: aksen1
+                options:
+                  - { label: "Aksen 1 (Bold Pop: pink)", value: aksen1 }
+                  - { label: "Aksen 2 (Bold Pop: biru)", value: aksen2 }
+                  - { label: "Aksen 3 (Bold Pop: hijau mint)", value: aksen3 }
+                  - { label: "Aksen 4 (Bold Pop: oranye)", value: aksen4 }
+              - name: foto
+                label: Foto slide (maks. 3)
+                label_singular: foto
+                widget: list
+                required: false
+                max: 3
+                hint: "Kosong = otomatis memakai foto produk artis."
+                field: { name: gambar, label: Gambar, widget: image }
+
+  # ------------------------------------------------------------------ HALAMAN
+  - name: halaman
+    label: Teks halaman
+    icon: article
+    files:
+      - name: halaman
+        label: Teks halaman utama
+        file: content/halaman.json
+        fields:
+          - name: seo
+            label: Judul tab & Google
+            widget: object
+            fields:
+              - { name: judul, label: "Judul (tab browser)", widget: string }
+              - { name: deskripsi, label: "Deskripsi (hasil Google & share link)", widget: text }
+          - name: artis
+            label: Bagian Pilih Artis
+            widget: object
+            fields:
+              - { name: judul, label: Judul, widget: string }
+              - { name: sub, label: Keterangan, widget: string, required: false }
+          - name: katalog
+            label: Bagian katalog
+            widget: object
+            fields:
+              - { name: judul, label: Judul, widget: string }
+          - name: cara
+            label: Bagian Cara Pesan
+            widget: object
+            fields:
+              - { name: judul, label: Judul, widget: string }
+              - name: langkah
+                label: Langkah
+                label_singular: langkah
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - { name: judul, label: Judul, widget: string }
+                  - { name: teks, label: Teks, widget: text }
+              - { name: catatan, label: "Catatan di bawah", widget: string, required: false }
+          - name: faq
+            label: Bagian FAQ
+            widget: object
+            fields:
+              - { name: judul, label: Judul, widget: string }
+              - name: daftar
+                label: Pertanyaan
+                label_singular: pertanyaan
+                widget: list
+                summary: "{{fields.tanya}}"
+                fields:
+                  - { name: tanya, label: Pertanyaan, widget: string }
+                  - { name: jawab, label: Jawaban, widget: text }
+          - name: cta
+            label: Ajakan chat (kotak bawah)
+            widget: object
+            fields:
+              - { name: judul, label: Judul, widget: string }
+              - { name: tombol, label: "Teks tombol", widget: string }
+          - { name: disclaimer, label: "Keterangan unofficial (footer)", widget: text }
+
+  # ------------------------------------------------------------------ PENGATURAN
+  - name: pengaturan
+    label: Pengaturan & Tema
+    icon: settings
+    files:
+      - name: pengaturan
+        label: Pengaturan toko
+        file: content/pengaturan.json
+        fields:
+          - name: tema
+            label: Tema website
+            widget: select
+            default: bold-pop
+            hint: "Mau lihat dulu sebelum menyimpan? Buka website dengan ?tema=pastel (atau mewah / minimalis / bold-pop) di belakang alamatnya."
+            options:
+              - { label: "Bold Pop (kuning, garis tebal)", value: bold-pop }
+              - { label: "Pastel Ceria (lembut, membulat)", value: pastel }
+              - { label: "Mewah Gelap (hitam & emas)", value: mewah }
+              - { label: "Minimalis Bersih (putih, rapi)", value: minimalis }
+          - { name: nama_toko, label: "Nama toko", widget: string }
+          - { name: whatsapp, label: "Nomor WhatsApp", widget: string, hint: "Format 62xxxxxxxxxx atau 08xxxxxxxxxx." }
+          - { name: tokopedia, label: "Link toko Tokopedia", widget: string }
+          - { name: slide_detik, label: "Durasi tiap slide (detik)", widget: number, value_type: int, min: 3, max: 30, default: 6 }
+          - name: jenis
+            label: Jenis merch
+            label_singular: jenis
+            widget: list
+            summary: "{{fields.nama}}"
+            hint: "Pilihan 'Jenis merch' di produk. Filter jenis muncul di website bila ada lebih dari satu jenis."
+            fields:
+              - { name: nama, label: Nama, widget: string }
+          - name: lagu
+            label: Lagu (tombol putar)
+            widget: object
+            fields:
+              - { name: tampil, label: "Tampilkan tombol putar", widget: boolean, default: true }
+              - { name: judul, label: "Judul lagu", widget: string, required: false }
+              - { name: artis, label: "Artis", widget: string, required: false }
+              - { name: url, label: "Link YouTube / Spotify", widget: string, required: false, hint: "Tempel link lagu dari YouTube, YouTube Music, atau Spotify (sebaiknya channel resmi). Kosong = tombol tidak tampil." }

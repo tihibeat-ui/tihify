@@ -1,39 +1,67 @@
-/* ================================================================
-   PENGATURAN TOKO — ubah di sini
-   wa: nomor WhatsApp format 62xxxxxxxxxx (tanpa +, tanpa 0 di depan).
-   ================================================================ */
-const CONFIG = {
-  nama: "tihify",
-  wa: "6285213650145",
-  tokopedia: "https://www.tokopedia.com/tihistore",
-  slideDetik: 6,
-};
-/* ================================================================ */
-
-(() => {
+/* tihify — semua isi diambil dari folder content/ (diedit lewat /admin). */
+(async () => {
   "use strict";
   document.documentElement.classList.add("js");
-  const PRODUK = [...(window.PRODUK_MANUAL || []).map(p => ({ baru: true, ...p })), ...(window.PRODUK || [])]
-    .map(p => ({ tipe: "Merch", po: "", foto: [], desc: "", tokopedia: "", ...p }));
-  const SLIDES = window.SLIDES || [];
   const $ = (s, el = document) => el.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
-  const foto = f => "img/produk/" + f;
-  const BG = ["var(--mint)", "var(--pink)", "var(--orange)", "var(--blue)"];
-  const byId = Object.fromEntries(PRODUK.map(p => [p.id, p]));
-  const minMax = p => { const h = p.varian.map(v => v[1]); return [Math.min(...h), Math.max(...h)]; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rp = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
+  const src = p => String(p || "").replace(/^\/+/, "");
+  const BG = ["var(--a3)", "var(--a1)", "var(--a4)", "var(--a2)"];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Artis, diurutkan dari produk terbanyak */
-  const ARTIS = Object.entries(PRODUK.reduce((m, p) => ((m[p.artis] = m[p.artis] || []).push(p), m), {}))
-    .map(([nama, list]) => ({ nama, list, po: list.some(p => p.po) }))
-    .sort((a, b) => b.list.length - a.list.length || a.nama.localeCompare(b.nama));
+  /* ---------- Ambil isi ---------- */
+  const ambil = f => fetch("content/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+  let D;
+  try {
+    const [produk, artis, slides, halaman, pengaturan] = await Promise.all(
+      ["produk.json", "artis.json", "slides.json", "halaman.json", "pengaturan.json"].map(ambil));
+    D = { produk: produk.produk || [], artis: artis.artis || [], slides: slides.slides || [], halaman, pengaturan };
+  } catch (e) {
+    console.error(e);
+    $("#grid").innerHTML = `<div class="empty box">Katalog gagal dimuat. Muat ulang halaman, atau chat admin.</div>`;
+    return;
+  }
+  const S = { nama_toko: "tihify", whatsapp: "", tokopedia: "https://www.tokopedia.com/tihistore", tema: "bold-pop", slide_detik: 6, lagu: {}, ...D.pengaturan };
+  const H = D.halaman || {};
+
+  /* ---------- Tema (bisa dicoba tanpa menyimpan: ?tema=pastel) ---------- */
+  const temaUji = new URLSearchParams(location.search).get("tema");
+  window.tihifyTema(temaUji || S.tema);
+
+  /* ---------- Normalisasi produk ---------- */
+  const PRODUK = D.produk.filter(p => p && p.tampil !== false && p.id && p.nama && (p.varian || []).length)
+    .map(p => ({ jenis: "Lainnya", preorder: "", deskripsi: "", tokopedia: "", harga_coret: 0, artis: "Lainnya", ...p,
+      foto: (p.foto || []).map(src).filter(Boolean),
+      varian: p.varian.filter(v => v && v.pilihan != null).map(v => [String(v.pilihan), Number(v.harga) || 0]) }));
+  const byId = Object.fromEntries(PRODUK.map(p => [p.id, p]));
+  const minMax = p => { const h = p.varian.map(v => v[1]); return [Math.min(...h), Math.max(...h)]; };
+
+  /* Artis: urutan mengikuti content/artis.json; artis tanpa produk tampil disembunyikan */
+  const urut = D.artis.map(a => a.nama);
+  const namaArtis = [...new Set([...urut, ...PRODUK.map(p => p.artis)])].filter(n => PRODUK.some(p => p.artis === n));
+  const ARTIS = namaArtis.map(nama => {
+    const meta = D.artis.find(a => a.nama === nama) || {};
+    const list = PRODUK.filter(p => p.artis === nama);
+    return { nama, list, foto: src(meta.foto) || (list.find(p => p.foto[0]) || {}).foto?.[0] || "", po: list.some(p => p.preorder) };
+  });
   const artisOf = n => ARTIS.find(a => a.nama === n);
+
+  /* ---------- Teks halaman ---------- */
+  const get = (o, path) => path.split(".").reduce((x, k) => (x == null ? x : x[k]), o);
+  document.querySelectorAll("[data-teks]").forEach(el => { const v = get(H, el.dataset.teks); if (v) el.textContent = v; });
+  document.querySelectorAll("[data-teks-toko]").forEach(el => el.textContent = S.nama_toko);
+  if (H.seo?.judul) document.title = H.seo.judul;
+  if (H.seo?.deskripsi) $('meta[name="description"]').content = H.seo.deskripsi;
+  document.querySelectorAll(".toko-link").forEach(a => a.href = S.tokopedia);
+  const langkah = H.cara?.langkah || [];
+  $("#steps").innerHTML = langkah.map((l, i) => `<li class="step box reveal"><b>${i + 1}</b><h3>${esc(l.judul)}</h3><p>${esc(l.teks)}</p></li>`).join("");
+  if (H.faq?.daftar?.length) $("#faqList").innerHTML = H.faq.daftar.map(f =>
+    `<details class="box"><summary>${esc(f.tanya)}<i aria-hidden="true">+</i></summary><div class="ans"><div><p>${esc(f.jawab)}</p></div></div></details>`).join("");
+  const katalogJudul = H.katalog?.judul || "Semua Merch";
 
   /* ---------- Varian: "Hitam, XL" → dimensi Warna / Ukuran ---------- */
   const SIZE = ["XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "XXXXL", "4XL", "XXXXXL", "5XL"];
-  const isSize = v => SIZE.includes(v) || /XL\s*-|Tahun|^Anak|^One size$/i.test(v);
+  const isSize = v => SIZE.includes(v) || /XL\s*-|Tahun|^Anak|^One size$|^All size$/i.test(v);
   const isBahan = v => /^\d{2}s$/i.test(v);
   const isSablon = v => /^A\d(\+A\d)?$|^Logo$/i.test(v);
   const parts = v => String(v).split(/\s*,\s*/);
@@ -43,35 +71,39 @@ const CONFIG = {
     const out = [];
     for (let i = 0; i < n; i++) {
       const vals = [...new Set(rows.map(r => r[i]).filter(Boolean))];
-      const label = vals.every(isSize) ? "Ukuran" : vals.every(isBahan) ? "Bahan" : vals.every(isSablon) ? "Ukuran sablon" : "Pilihan";
+      let label = vals.every(isSize) ? "Ukuran" : vals.every(isBahan) ? "Bahan" : vals.every(isSablon) ? "Ukuran sablon" : "Pilihan";
+      if (label === "Pilihan" && vals.some(v => /hitam|putih|abu|biru|merah|hijau|pink|navy|maroon|kuning|cream|ungu|coklat/i.test(v))) label = "Warna";
       if (label === "Ukuran") vals.sort((a, b) => (SIZE.indexOf(a) + 99) % 99 - (SIZE.indexOf(b) + 99) % 99);
-      out.push({ label: label === "Pilihan" && vals.some(v => /hitam|putih|abu|biru|merah|hijau|pink|navy|maroon|kuning|cream/i.test(v)) ? "Warna" : label, vals });
+      out.push({ label, vals });
     }
     return out;
   }
   const findVar = (p, sel) => p.varian.find(v => parts(v[0]).every((x, i) => x === sel[i]));
 
   /* ---------- Slider ---------- */
-  const slides = SLIDES.map(s => ({ ...s, a: artisOf(s.artis) })).filter(s => s.a);
-  let cur = 0, timer = null, paused = false;
+  const slides = D.slides.filter(s => s.tampil !== false && s.judul).map(s => ({ ...s, a: artisOf(s.artis) }));
+  let cur = 0;
   $("#slides").innerHTML = slides.map((s, i) => {
-    const pics = (s.produk && s.produk.length ? s.produk.map(id => byId[id]).filter(Boolean) : s.a.list)
-      .filter(p => p.foto[0]).slice(0, 3);
-    return `<article class="slide ${esc(s.warna || "pink")}${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+    const fotoSlide = (s.foto || []).map(src).filter(Boolean);
+    const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
+    const warna = /^aksen[1-4]$/.test(s.warna) ? s.warna : "aksen1";
+    const tombol = s.tombol || (s.artis ? `Lihat merch ${s.artis}` : "Lihat katalog");
+    return `<article class="slide ${warna}${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <div class="txt">
         <span class="label">${esc(s.label || "NEW")}</span>
-        <span class="artist">${esc(s.artis)}</span>
+        <span class="artist">${esc(s.artis || "")}</span>
         ${i === 0 ? `<h1>${esc(s.judul)}</h1>` : `<h2>${esc(s.judul)}</h2>`}
         <p>${esc(s.sub || "")}</p>
-        <button class="btn" type="button" data-artis="${esc(s.artis)}" ${i ? 'tabindex="-1"' : ""}>Lihat merch ${esc(s.artis)} <span aria-hidden="true">→</span></button>
+        <button class="btn" type="button" data-artis="${esc(s.a ? s.artis : "Semua")}" ${i ? 'tabindex="-1"' : ""}>${esc(tombol)} <span aria-hidden="true">→</span></button>
       </div>
-      <div class="pics">${pics.map(p => `<div class="ph"><img src="${foto(p.foto[0])}" alt="" width="400" height="400" ${i ? 'loading="lazy"' : ""}></div>`).join("")}
+      <div class="pics">${pics.map(f => `<div class="ph"><img src="${esc(f)}" alt="" width="400" height="400" ${i ? 'loading="lazy"' : ""}></div>`).join("")}
         ${/pre/i.test(s.label || "") ? `<span class="po-stamp">PO DIBUKA!</span>` : ""}</div>
     </article>`;
   }).join("");
+  $("#slider").hidden = !slides.length;
   $("#dots").innerHTML = slides.map((s, i) => `<button type="button" role="tab" aria-label="${esc(s.artis)}: ${esc(s.judul)}" aria-selected="${i === 0}"></button>`).join("");
-  document.documentElement.style.setProperty("--dur", CONFIG.slideDetik + "s");
-  function go(i, user) {
+  document.documentElement.style.setProperty("--dur", Math.max(3, Number(S.slide_detik) || 6) + "s");
+  function go(i) {
     if (!slides.length) return;
     cur = (i + slides.length) % slides.length;
     $("#slides").style.transform = `translateX(-${cur * 100}%)`;
@@ -80,56 +112,47 @@ const CONFIG = {
       el.querySelectorAll("button").forEach(b => b.tabIndex = k === cur ? 0 : -1);
     });
     [...$("#dots").children].forEach((d, k) => d.setAttribute("aria-selected", k === cur));
-    restart(user);
-  }
-  function restart() {
-    clearTimeout(timer);
     const bar = $("#progress"); bar.classList.remove("run"); void bar.offsetWidth;
-    if (reduce || slides.length < 2) return;
-    bar.classList.add("run");
+    if (!reduce && slides.length > 1) bar.classList.add("run");
   }
   $("#progress").addEventListener("animationend", () => go(cur + 1));
-  $("#prev").addEventListener("click", () => go(cur - 1, true));
-  $("#next").addEventListener("click", () => go(cur + 1, true));
-  $("#dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...$("#dots").children].indexOf(b), true); });
+  $("#prev").addEventListener("click", () => go(cur - 1));
+  $("#next").addEventListener("click", () => go(cur + 1));
+  $("#dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...$("#dots").children].indexOf(b)); });
   document.addEventListener("visibilitychange", () => $("#slider").classList.toggle("paused", document.hidden));
-  // geser (swipe) di HP
   let sx = null, sy = 0;
   $("#slider").addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { sx = e.clientX; sy = e.clientY; } });
   $("#slider").addEventListener("pointerup", e => {
     if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), true);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
   });
-  $("#slider").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1, true); if (e.key === "ArrowRight") go(cur + 1, true); });
+  $("#slider").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
   $("#slides").addEventListener("click", e => { const b = e.target.closest("[data-artis]"); if (b) pickArtis(b.dataset.artis, true); });
   go(0);
 
   /* ---------- Pita berjalan & kartu artis ---------- */
-  const names = ARTIS.map(a => a.nama).filter(n => n !== "Custom");
+  const names = ARTIS.map(a => a.nama).filter(n => !/^(Custom|Lainnya)$/.test(n));
   $("#track").innerHTML = [...names, ...names].map(a => `<span>${esc(a)}</span>`).join("");
-  $("#artists").innerHTML = ARTIS.map((a, i) => {
-    const p = a.list.find(x => x.foto[0]);
-    return `<button type="button" class="a-card reveal" data-artis="${esc(a.nama)}">
-      <span class="av" style="--bg:${BG[i % BG.length]}">${p ? `<img src="${foto(p.foto[0])}" alt="" loading="lazy" width="200" height="200">` : ""}</span>
+  $("#artists").innerHTML = ARTIS.map((a, i) => `<button type="button" class="a-card reveal" data-artis="${esc(a.nama)}">
+      <span class="av" style="--bgc:${BG[i % BG.length]}">${a.foto ? `<img src="${esc(a.foto)}" alt="" loading="lazy" width="200" height="200">` : ""}</span>
       <b>${esc(a.nama)}</b><small>${a.list.length} produk</small>${a.po ? `<span class="po-dot">PRE-ORDER</span>` : ""}
-    </button>`;
-  }).join("");
+    </button>`).join("");
   $("#artists").addEventListener("click", e => { const b = e.target.closest("[data-artis]"); if (b) pickArtis(b.dataset.artis, true); });
   $("#yr").textContent = new Date().getFullYear();
 
   /* ---------- Filter: artis, jenis, pre-order, pencarian ---------- */
-  let artis = "Semua", tipe = "Semua", hanyaPO = false, q = "";
-  const TIPE = [...new Set(PRODUK.map(p => p.tipe))];
-  const adaPO = PRODUK.some(p => p.po);
+  let artis = "Semua", jenis = "Semua", hanyaPO = false, q = "";
+  const JENIS = [...new Set(PRODUK.map(p => p.jenis))];
+  const adaPO = PRODUK.some(p => p.preorder);
   $("#chips").innerHTML = ["Semua", ...ARTIS.map(a => a.nama)].map(n =>
     `<button type="button" data-a="${esc(n)}" aria-pressed="${n === "Semua"}">${esc(n)}<small>${n === "Semua" ? PRODUK.length : artisOf(n).list.length}</small></button>`).join("");
-  $("#chips2").innerHTML = (TIPE.length > 1 ? ["Semua", ...TIPE].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "Semua"}">${t === "Semua" ? "Semua jenis" : esc(t)}</button>`).join("") : "") +
+  $("#chips2").innerHTML = (JENIS.length > 1 ? ["Semua", ...JENIS].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "Semua"}">${t === "Semua" ? "Semua jenis" : esc(t)}</button>`).join("") : "") +
     (adaPO ? `<button type="button" class="po" data-po aria-pressed="false">Pre-order saja</button>` : "");
   $("#chips2").hidden = !$("#chips2").children.length;
   function pickArtis(n, scroll) {
-    artis = n;
-    $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === n));
-    const chip = $("#chips").querySelector(`[data-a="${CSS.escape(n)}"]`);
+    artis = artisOf(n) ? n : "Semua";
+    $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === artis));
+    const chip = $("#chips").querySelector(`[data-a="${CSS.escape(artis)}"]`);
     if (chip) chip.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
     render();
     if (scroll) $("#produk").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -138,7 +161,7 @@ const CONFIG = {
   $("#chips2").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if ("po" in b.dataset) { hanyaPO = !hanyaPO; b.setAttribute("aria-pressed", hanyaPO); }
-    else { tipe = b.dataset.t; $("#chips2").querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+    else { jenis = b.dataset.t; $("#chips2").querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
     render();
   });
   let qt;
@@ -147,28 +170,29 @@ const CONFIG = {
   function card(p, i) {
     const [lo, hi] = minMax(p);
     const n = PRODUK.indexOf(p);
+    const coret = Number(p.harga_coret) > lo ? `<s>${rp(p.harga_coret)}</s>` : (lo !== hi ? "<small>mulai</small>" : "");
     return `<button type="button" class="card in" style="--i:${Math.min(i, 12)}" data-open="${esc(p.id)}" aria-label="Lihat ${esc(p.nama)}">
-      <div class="thumb" style="--bg:${BG[n % BG.length]}">
-        ${p.foto[0] ? `<img src="${foto(p.foto[0])}" alt="" loading="lazy" width="400" height="400">` : ""}
-        <span class="tag">${esc(p.tipe)}</span>
-        ${p.po ? `<span class="po-badge">PRE-ORDER</span>` : ""}
+      <div class="thumb" style="--bgc:${BG[n % BG.length]}">
+        ${p.foto[0] ? `<img src="${esc(p.foto[0])}" alt="" loading="lazy" width="400" height="400">` : ""}
+        <span class="tag">${esc(p.jenis)}</span>
+        ${p.preorder ? `<span class="po-badge">PRE-ORDER</span>` : p.baru ? `<span class="po-badge">BARU</span>` : ""}
         ${p.foto.length > 1 ? `<span class="more">${p.foto.length} foto</span>` : ""}
       </div>
       <h3>${esc(p.nama)}</h3>
       <span class="artist">${esc(p.artis)}</span>
       <div class="row">
-        <div class="price">${lo !== hi ? "<small>mulai</small>" : ""}${rp(lo)}</div>
-        <span class="buy">${p.po ? "+ PO" : "+ Pilih"}</span>
+        <div class="price">${coret}${rp(lo)}</div>
+        <span class="buy">${p.preorder ? "+ PO" : "+ Pilih"}</span>
       </div>
     </button>`;
   }
   function render() {
-    const list = PRODUK.filter(p => (artis === "Semua" || p.artis === artis) && (tipe === "Semua" || p.tipe === tipe) && (!hanyaPO || p.po) &&
-      (!q || (p.nama + " " + p.artis + " " + p.tipe).toLowerCase().includes(q)));
-    $("#catTitle").textContent = artis === "Semua" ? "Semua Merch" : artis;
+    const list = PRODUK.filter(p => (artis === "Semua" || p.artis === artis) && (jenis === "Semua" || p.jenis === jenis) && (!hanyaPO || p.preorder) &&
+      (!q || (p.nama + " " + p.artis + " " + p.jenis).toLowerCase().includes(q)));
+    $("#catTitle").textContent = artis === "Semua" ? katalogJudul : artis;
     $("#grid").innerHTML = list.length ? list.map(card).join("") :
       `<div class="empty box">Belum ada merch yang cocok. Coba artis lain, atau chat admin untuk request.</div>`;
-    $("#result").textContent = `${list.length} produk` + (tipe !== "Semua" ? ` · ${tipe}` : "") + (hanyaPO ? " · pre-order" : "") + (q ? ` · "${q}"` : "");
+    $("#result").textContent = `${list.length} produk` + (jenis !== "Semua" ? ` · ${jenis}` : "") + (hanyaPO ? " · pre-order" : "") + (q ? ` · "${q}"` : "");
   }
   render();
 
@@ -196,25 +220,25 @@ const CONFIG = {
     const p = byId[id]; if (!p) return;
     M.p = p; M.qty = 1; M.dims = dims(p);
     M.sel = parts(p.varian[0][0]);
-    $("#mGenre").textContent = p.tipe + " · " + p.artis;
+    $("#mGenre").textContent = p.jenis + " · " + p.artis;
     $("#mTitle").textContent = p.nama;
-    $("#mDesc").textContent = p.desc.replace(/^Kaos .*\n+/, "");
-    $("#mPo").hidden = !p.po;
-    $("#mPo").innerHTML = p.po ? `<b>PRE-ORDER</b>${esc(p.po)}` : "";
+    $("#mDesc").textContent = p.deskripsi.replace(/^Kaos .*\n+/, "");
+    $("#mPo").hidden = !p.preorder;
+    $("#mPo").innerHTML = p.preorder ? `<b>PRE-ORDER</b>${esc(p.preorder)}` : "";
     $("#mToko").hidden = !p.tokopedia;
-    $("#mToko").href = p.tokopedia || CONFIG.tokopedia;
-    $("#mAdd").textContent = p.po ? "+ Ikut Pre-order" : "+ Masukkan Keranjang";
+    $("#mToko").href = p.tokopedia || S.tokopedia;
+    $("#mAdd").textContent = p.preorder ? "+ Ikut Pre-order" : "+ Masukkan Keranjang";
     $("#mThumbs").innerHTML = p.foto.length > 1 ? p.foto.map((f, i) =>
-      `<button type="button" data-img="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}"><img src="${foto(f)}" alt="" loading="lazy"></button>`).join("") : "";
+      `<button type="button" data-img="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join("") : "";
     setImg(0);
     drawModal();
-    if (location.hash !== "#p-" + id) history.replaceState(null, "", "#p-" + id);
+    if (location.hash !== "#p-" + id) history.replaceState(null, "", location.pathname + location.search + "#p-" + id);
     show($("#modal"), $("#modal .x"));
   }
   function setImg(i) {
     const p = M.p, img = $("#mImg");
     if (!p.foto[i]) { img.removeAttribute("src"); return; }
-    img.src = foto(p.foto[i]); img.alt = p.nama;
+    img.src = p.foto[i]; img.alt = p.nama;
     img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
     $("#mThumbs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.img === i));
   }
@@ -260,7 +284,7 @@ const CONFIG = {
   for (const k in cart) { const [id, vn] = k.split("|"); if (!byId[id] || !byId[id].varian.some(v => v[0] === vn)) delete cart[k]; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* abaikan */ } };
   const line = k => { const [id, vn] = k.split("|"); const p = byId[id]; return { p, vn, price: p.varian.find(v => v[0] === vn)[1], qty: cart[k] }; };
-  const waLink = text => `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(text)}`;
+  const waLink = text => S.whatsapp ? `https://wa.me/${String(S.whatsapp).replace(/\D/g, "").replace(/^0/, "62")}?text=${encodeURIComponent(text)}` : S.tokopedia;
 
   function drawCart() {
     const keys = Object.keys(cart);
@@ -271,17 +295,17 @@ const CONFIG = {
     $("#subtotal").textContent = rp(total);
     $("#items").innerHTML = keys.length ? keys.map(k => { const l = line(k); return `
       <div class="item">
-        ${l.p.foto[0] ? `<img src="${foto(l.p.foto[0])}" alt="">` : "<span></span>"}
-        <div><b>${esc(l.p.nama)}${l.p.po ? `<span class="po-tag">PO</span>` : ""}</b><span class="v">${esc(l.vn)}</span>
+        ${l.p.foto[0] ? `<img src="${esc(l.p.foto[0])}" alt="">` : "<span></span>"}
+        <div><b>${esc(l.p.nama)}${l.p.preorder ? `<span class="po-tag">PO</span>` : ""}</b><span class="v">${esc(l.vn)}</span>
           <div class="r"><div class="qty"><button type="button" data-dec="${esc(k)}" aria-label="Kurangi">−</button><span>${l.qty}</span><button type="button" data-inc="${esc(k)}" aria-label="Tambah">+</button></div><span class="p">${rp(l.qty * l.price)}</span></div>
         </div>
       </div>`; }).join("") : `<div class="cart-empty">Keranjang masih kosong.<br>Pilih merch di katalog.</div>`;
-    const msg = `Halo ${CONFIG.nama}, saya mau pesan:\n\n` +
-      lines.map((l, i) => `${i + 1}. ${l.p.po ? "[PRE-ORDER] " : ""}${l.p.artis} — ${l.p.nama} (${l.vn}) × ${l.qty} = ${rp(l.qty * l.price)}`).join("\n") +
+    const msg = `Halo ${S.nama_toko}, saya mau pesan:\n\n` +
+      lines.map((l, i) => `${i + 1}. ${l.p.preorder ? "[PRE-ORDER] " : ""}${l.p.artis} — ${l.p.nama} (${l.vn}) × ${l.qty} = ${rp(l.qty * l.price)}`).join("\n") +
       `\n\nSubtotal: ${rp(total)}\n\nNama:\nAlamat lengkap:\nPembayaran (Transfer/COD):`;
     const co = $("#checkout");
     co.href = keys.length ? waLink(msg) : "#produk";
-    co.textContent = keys.length ? "Pesan via WhatsApp" : "Pilih produk dulu";
+    co.textContent = keys.length ? (S.whatsapp ? "Pesan via WhatsApp" : "Lanjut di Tokopedia") : "Pilih produk dulu";
     co.target = keys.length ? "_blank" : "";
   }
   $("#items").addEventListener("click", e => {
@@ -305,8 +329,46 @@ const CONFIG = {
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
 
   /* ---------- Kontak ---------- */
-  $("#waText").textContent = "+" + CONFIG.wa.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, "$1 $2-$3-$4");
-  $("#waCta").href = waLink(`Halo ${CONFIG.nama}, saya mau tanya / request merch.`);
+  const wa = String(S.whatsapp || "").replace(/\D/g, "").replace(/^0/, "62");
+  $("#waText").textContent = wa ? "+" + wa.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, "$1 $2-$3-$4") : "-";
+  $("#waCta").href = waLink(`Halo ${S.nama_toko}, saya mau tanya / request merch.`);
+
+  /* ---------- Pemutar lagu: YouTube / YouTube Music / Spotify ---------- */
+  const lagu = S.lagu || {};
+  function embed(url) {
+    try {
+      const u = new URL(url);
+      const h = u.hostname.replace(/^www\.|^m\./, "");
+      let id = "";
+      if (h === "youtu.be") id = u.pathname.slice(1);
+      else if (/youtube\.com$/.test(h)) id = u.searchParams.get("v") || (u.pathname.match(/\/(embed|shorts|live)\/([\w-]{6,})/) || [])[2] || "";
+      if (/^[\w-]{6,}$/.test(id)) return { kind: "yt", src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1` };
+      const sp = u.pathname.match(/\/(track|album|playlist)\/([A-Za-z0-9]+)/);
+      if (h === "open.spotify.com" && sp) return { kind: "sp", src: `https://open.spotify.com/embed/${sp[1]}/${sp[2]}?autoplay=1` };
+    } catch (e) { /* URL tidak valid */ }
+    return null;
+  }
+  const e = lagu.tampil !== false && lagu.url ? embed(lagu.url) : null;
+  if (e) {
+    const judul = [lagu.judul, lagu.artis].filter(Boolean).join(" — ") || "lagu";
+    $("#music").hidden = false;
+    $("#mLabel").textContent = "Putar: " + judul;
+    let open = false;
+    $("#mBtn").addEventListener("click", () => {
+      open = !open;
+      const panel = $("#mPanel");
+      if (open) {
+        panel.innerHTML = `<iframe class="${e.kind}" src="${esc(e.src)}" title="${esc(judul)}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        panel.hidden = false;
+        $("#mLabel").textContent = "Tutup pemutar";
+      } else {
+        panel.hidden = true; panel.innerHTML = "";
+        $("#mLabel").textContent = "Putar: " + judul;
+      }
+      $("#music").classList.toggle("playing", open);
+      $("#mBtn").setAttribute("aria-expanded", open);
+    });
+  }
 
   /* ---------- Header mengecil + elemen bergeser saat digulir ---------- */
   const hdr = $("#top");
@@ -318,4 +380,5 @@ const CONFIG = {
 
   /* ---------- Link langsung ke produk: /#p-<id> ---------- */
   if (location.hash.startsWith("#p-")) openProduct(location.hash.slice(3));
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#p-") && byId[location.hash.slice(3)] && M.p?.id !== location.hash.slice(3)) openProduct(location.hash.slice(3)); });
 })();
