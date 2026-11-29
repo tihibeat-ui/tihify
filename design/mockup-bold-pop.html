@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tihify — Mockup Bold Pop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--y:#FFE14A;--ink:#111;--pink:#FF4D8D;--blue:#3B5BFF;--mint:#2EE6A8;--orange:#FF8A00;--white:#fff;
+--d:"Archivo Black",Impact,sans-serif;--b:"Space Grotesk",system-ui,sans-serif;--sh:6px 6px 0 var(--ink);--bd:3px solid var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--y);color:var(--ink);font-family:var(--b);font-size:16px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:.95;text-transform:uppercase;font-weight:400}
+.box{background:var(--white);border:var(--bd);box-shadow:var(--sh)}
+.btn{display:inline-block;font-weight:700;padding:14px 24px;border:var(--bd);box-shadow:var(--sh);text-decoration:none;color:var(--ink);background:var(--white)}
+.btn.blue{background:var(--blue);color:#fff}.btn.pink{background:var(--pink)}
+.tag{display:inline-block;background:var(--ink);color:var(--y);font-weight:700;font-size:12px;padding:3px 10px}
+
+nav{margin-top:20px;display:flex;align-items:center;gap:24px;padding:12px 20px}
+.logo{font-family:var(--d);font-size:26px}
+.links{display:flex;gap:24px;margin-left:auto;font-weight:700}
+.cart{background:var(--pink);border:var(--bd);padding:8px 14px;font-weight:700}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 48px}
+.hero h1{font-size:clamp(48px,7.4vw,92px)}
+.hero h1 em{font-style:normal;background:var(--ink);color:var(--y);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:19px;max-width:460px;margin:22px 0 28px;font-weight:500}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.art{background:var(--blue);border:var(--bd);box-shadow:10px 10px 0 var(--ink);aspect-ratio:5/4;position:relative;overflow:hidden}
+.sticker{position:absolute;font-family:var(--d);background:var(--pink);border:var(--bd);padding:10px 14px;font-size:20px;transform:rotate(-8deg);top:18px;left:18px}
+.sticker.s2{background:var(--mint);top:auto;left:auto;bottom:18px;right:18px;transform:rotate(6deg)}
+.bottle{position:absolute;width:26%;aspect-ratio:3/5;left:30%;top:22%;background:linear-gradient(160deg,#fff,#dfe5ff);border:var(--bd);border-radius:26px 26px 18px 18px}
+.bottle::before{content:"";position:absolute;width:46%;height:16%;left:27%;top:-14%;background:var(--y);border:var(--bd);border-radius:8px}
+.bottle.b2{width:18%;left:58%;top:40%;transform:rotate(14deg)}
+.bottle.b2::before{background:var(--pink)}
+
+.marquee{background:var(--ink);color:var(--y);border-block:var(--bd);padding:14px 0;overflow:hidden;white-space:nowrap;font-family:var(--d);font-size:24px}
+.marquee span{margin-right:40px}.marquee span::after{content:" ★";color:var(--pink)}
+
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(36px,5vw,60px)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{border:var(--bd);background:var(--white);padding:8px 14px;font-weight:700}
+.chips span.on{background:var(--ink);color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ph{aspect-ratio:1;border:var(--bd);position:relative;display:grid;place-items:center}
+.ph .bottle{position:relative;left:auto;top:auto;width:34%}
+.ph .tag{position:absolute;top:10px;left:10px}
+.card h3{font-family:var(--b);text-transform:none;font-weight:700;font-size:17px;line-height:1.2}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-family:var(--d);font-size:20px}.price s{display:block;font-family:var(--b);font-size:12px;color:#555}
+.add{background:var(--y);border:var(--bd);font-weight:700;padding:8px 12px;box-shadow:3px 3px 0 var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{padding:22px}.step b{font-family:var(--d);font-size:44px;display:block;line-height:1}
+.step h3{font-size:22px;margin:14px 0 6px}.step p{margin:0;font-weight:500}
+.step:nth-child(1){background:var(--pink)}.step:nth-child(2){background:var(--mint)}.step:nth-child(3){background:var(--orange)}.step:nth-child(4){background:var(--blue);color:#fff}
+
+.faq{display:grid;gap:14px;max-width:820px}
+.q{padding:16px 20px;font-weight:700;display:flex;justify-content:space-between}
+.q.open{background:var(--ink);color:var(--y)}
+.a{background:var(--white);border:var(--bd);border-top:0;margin-top:-17px;padding:14px 20px;font-weight:500}
+
+.cta{background:var(--pink);border:var(--bd);box-shadow:10px 10px 0 var(--ink);padding:44px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(32px,4.4vw,52px)}
+footer{background:var(--ink);color:var(--y);margin-top:72px;padding:32px 0;font-weight:700}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:800px){
+ .links{display:none}.cart{margin-left:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding:36px 0}.hero h1{font-size:40px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .card h3{font-size:14px}.price{font-size:16px}.add{padding:6px 8px;font-size:13px;white-space:nowrap}.card .row{flex-wrap:wrap}
+ .steps{grid-template-columns:1fr}
+ section{padding:52px 0}.cta{padding:30px 22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav class="box"><div class="logo">tihify</div><div class="links"><span>Produk</span><span>Cara Pesan</span><span>FAQ</span></div><div class="cart">Keranjang · 2</div></nav>
+ <div class="hero">
+  <div>
+   <h1>Produk favorit, <em>harga bersahabat.</em></h1>
+   <p>Pilih produk, masukkan keranjang, lalu pesan langsung lewat WhatsApp. Bisa COD.</p>
+   <div class="btns"><a class="btn blue">Belanja Sekarang →</a><a class="btn">Cara Pesan</a></div>
+  </div>
+  <div class="art"><div class="sticker">PROMO!</div><div class="sticker s2">BISA COD</div><div class="bottle"></div><div class="bottle b2"></div></div>
+ </div>
+</div>
+<div class="marquee"><span>Kirim 1×24 jam</span><span>Bisa COD</span><span>Respon cepat</span><span>Packing aman</span><span>Garansi tukar</span><span>Kirim 1×24 jam</span><span>Bisa COD</span></div>
+
+<section><div class="wrap">
+ <div class="head"><h2>Produk Kami</h2><div class="chips"><span class="on">Semua</span><span>Kategori A</span><span>Kategori B</span><span>Kategori C</span></div></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><h2>Cara Pesan</h2></div>
+ <div class="steps">
+  <div class="step box"><b>1</b><h3>Pilih</h3><p>Cari produk di katalog.</p></div>
+  <div class="step box"><b>2</b><h3>Keranjang</h3><p>Atur jumlah pesanan.</p></div>
+  <div class="step box"><b>3</b><h3>WhatsApp</h3><p>Pesanan terkirim otomatis.</p></div>
+  <div class="step box"><b>4</b><h3>Terima</h3><p>Bayar transfer atau COD.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><h2>FAQ</h2></div>
+ <div class="faq">
+  <div class="q box open">Berapa lama pengiriman? <span>−</span></div>
+  <div class="a">Pesanan dibayar sebelum 15.00 dikirim hari itu juga.</div>
+  <div class="q box">Bisa bayar di tempat (COD)? <span>+</span></div>
+  <div class="q box">Kalau barang rusak bagaimana? <span>+</span></div>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="cta"><h2>Ada pertanyaan?<br>Chat admin!</h2><a class="btn">Chat WhatsApp →</a></div></div>
+<footer><div class="wrap"><span>© 2026 tihify.id</span><span>WhatsApp: +62 812-xxxx-xxxx</span></div></footer>
+<script>
+const P=[["pink","Terlaris","Nama Produk Satu","Rp149.000","Rp189.000"],["mint","Baru","Nama Produk Dua","Rp99.000",""],["orange","","Nama Produk Tiga","Rp59.000","Rp75.000"],["blue","Promo","Nama Produk Empat","Rp35.000",""],["mint","","Nama Produk Lima","Rp25.000",""],["pink","Baru","Nama Produk Enam","Rp79.000",""],["blue","","Nama Produk Tujuh","Rp129.000","Rp159.000"],["orange","Terlaris","Nama Produk Delapan","Rp45.000",""]];
+document.getElementById("grid").innerHTML=P.map(([c,t,n,p,s])=>`<div class="card box"><div class="ph" style="background:var(--${c})">${t?`<span class="tag">${t}</span>`:""}<div class="bottle"></div></div><h3>${n}</h3><div class="row"><div class="price">${s?`<s>${s}</s>`:""}${p}</div><span class="add">+ Beli</span></div></div>`).join("");
+</script>
+</body>
+</html>
