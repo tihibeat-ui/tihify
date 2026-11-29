@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>tihify — Kaos Musik J-Rock, J-Pop &amp; K-Pop</title>
-<meta name="description" content="Kaos band & musisi favorit: YOASOBI, One Ok Rock, the GazettE, Asian Kung-Fu Generation, aespa, dan lainnya. Cotton combed 24s, ukuran XS–5XL. Pesan via WhatsApp atau Tokopedia.">
-<meta property="og:title" content="tihify — Kaos Musik J-Rock, J-Pop & K-Pop">
-<meta property="og:description" content="Cotton combed 24s premium, ukuran XS–5XL. Pesan via WhatsApp atau Tokopedia.">
+<title>tihify — Unofficial Merch J-Rock, J-Pop, K-Pop &amp; Global</title>
+<meta name="description" content="Unofficial merch band & musisi favorit: L'Arc~en~Ciel, YOASOBI, One Ok Rock, the GazettE, aespa, dan lainnya. Ready stock & pre-order. Pesan via WhatsApp atau Tokopedia.">
+<meta property="og:title" content="tihify — Unofficial Merch J-Rock, J-Pop, K-Pop & Global">
+<meta property="og:description" content="Merch fan-made band & musisi favorit. Ready stock & pre-order.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFE14A">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,8 @@
     <nav class="nav box">
       <a class="logo" href="#">tihify</a>
       <div class="links">
-        <a href="#produk">Produk</a>
+        <a href="#artis">Artis</a>
+        <a href="#produk">Merch</a>
         <a href="#cara">Cara Pesan</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -33,45 +34,46 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>
-          <span class="ln"><span>Kaos musik</span></span>
-          <span class="ln"><span>favoritmu,</span></span>
-          <span class="ln hl"><span>siap dipakai</span></span>
-          <span class="ln hl"><span>ke konser.</span></span>
-        </h1>
-        <p class="lead">J-Rock, J-Pop, K-Pop, sampai beatbox. Cotton combed 24s premium, ukuran XS sampai 5XL. Pesan lewat WhatsApp atau Tokopedia.</p>
-        <div class="btns">
-          <a class="btn blue" href="#produk">Lihat Katalog <span aria-hidden="true">→</span></a>
-          <a class="btn" href="#cara">Cara Pesan</a>
+  <!-- Slider produk terbaru: isi di data/slides.js -->
+  <section class="hero" aria-roledescription="carousel" aria-label="Merch terbaru">
+    <div class="wrap">
+      <div class="slider" id="slider">
+        <div class="slides" id="slides"></div>
+        <div class="s-ctrl">
+          <button class="s-arrow" type="button" id="prev" aria-label="Slide sebelumnya">←</button>
+          <div class="dots" id="dots" role="tablist" aria-label="Pilih slide"></div>
+          <button class="s-arrow" type="button" id="next" aria-label="Slide berikutnya">→</button>
         </div>
-        <ul class="facts">
-          <li><b id="statDesain">34</b><span>desain</span></li>
-          <li><b>24s</b><span>cotton combed</span></li>
-          <li><b>XS–5XL</b><span>ukuran</span></li>
-        </ul>
-      </div>
-      <div class="art" id="heroArt" aria-hidden="true">
-        <div class="sticker s1">NEW DROP!</div>
-        <div class="sticker s2">BISA COD</div>
+        <div class="s-progress" aria-hidden="true"><i id="progress"></i></div>
       </div>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
-  <section class="block" id="produk">
+  <section class="block" id="artis">
     <div class="wrap">
       <div class="head">
-        <h2 class="reveal">Produk Kami</h2>
+        <h2 class="reveal">Pilih Artis</h2>
+        <p class="sub">Unofficial merch dari band &amp; musisi J-Rock, J-Pop, K-Pop, dan global.</p>
+      </div>
+      <div class="artists" id="artists"></div>
+    </div>
+  </section>
+
+  <section class="block tight" id="produk">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="reveal" id="catTitle">Semua Merch</h2>
         <label class="search" for="q">
-          <span class="sr">Cari produk</span>
+          <span class="sr">Cari merch</span>
           <input id="q" type="search" placeholder="Cari artis atau desain…" autocomplete="off">
         </label>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter genre"></div>
+      <div class="filters">
+        <div class="chips scroll" id="chips" role="group" aria-label="Filter artis"></div>
+        <div class="chips" id="chips2" role="group" aria-label="Filter jenis & ketersediaan"></div>
+      </div>
       <p class="result" id="result" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </div>
@@ -81,12 +83,12 @@
     <div class="wrap">
       <div class="head"><h2 class="reveal">Cara Pesan</h2></div>
       <ol class="steps">
-        <li class="step box reveal"><b>1</b><h3>Pilih desain</h3><p>Cari artis favoritmu, buka produk, lalu pilih warna dan ukuran.</p></li>
-        <li class="step box reveal"><b>2</b><h3>Masukkan keranjang</h3><p>Boleh campur beberapa desain dan ukuran sekaligus.</p></li>
+        <li class="step box reveal"><b>1</b><h3>Pilih merch</h3><p>Cari artis favoritmu, buka produk, lalu pilih varian dan ukuran.</p></li>
+        <li class="step box reveal"><b>2</b><h3>Masukkan keranjang</h3><p>Boleh campur ready stock dan pre-order dalam satu pesanan.</p></li>
         <li class="step box reveal"><b>3</b><h3>Kirim ke WhatsApp</h3><p>Daftar pesanan otomatis tersusun jadi pesan WhatsApp ke admin.</p></li>
         <li class="step box reveal"><b>4</b><h3>Bayar &amp; terima</h3><p>Admin kirim total + ongkir. Bayar transfer atau COD.</p></li>
       </ol>
-      <p class="alt">Lebih suka checkout di marketplace? Semua produk juga ada di <a id="tokoLink" href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia tihistore</a>.</p>
+      <p class="alt">Lebih suka checkout di marketplace? Produk ready stock juga ada di <a href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia tihistore</a>.</p>
     </div>
   </section>
 
@@ -94,9 +96,10 @@
     <div class="wrap">
       <div class="head"><h2 class="reveal">FAQ</h2></div>
       <div class="faq">
-        <details class="box"><summary>Bahannya apa?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>100% cotton combed 24s reaktif premium. Adem, lembut, dan menyerap keringat. Model reguler unisex lengan pendek.</p></div></div></details>
-        <details class="box"><summary>Ukuran apa saja yang tersedia?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Umumnya XS sampai XXL, dan beberapa desain sampai 5XL. Ukuran yang tersedia tampil di halaman tiap produk. Tanyakan ketersediaan stok ke admin sebelum membayar.</p></div></div></details>
-        <details class="box"><summary>Bisa bayar di tempat (COD)?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Bisa untuk ekspedisi dan kota tujuan yang mendukung COD. Admin akan memastikan saat konfirmasi pesanan.</p></div></div></details>
+        <details class="box"><summary>Apakah ini merch resmi?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Bukan. tihify menjual merch unofficial (fan-made) yang dibuat oleh fans untuk fans. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun.</p></div></div></details>
+        <details class="box"><summary>Bagaimana sistem pre-order?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Produk berlabel PRE-ORDER diproduksi setelah periode PO ditutup. Jadwal tutup PO dan perkiraan pengiriman tertulis di halaman produk. Pembayaran dilakukan di awal saat konfirmasi pesanan.</p></div></div></details>
+        <details class="box"><summary>Bahan kaosnya apa?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Umumnya 100% cotton combed 24s reaktif premium: adem, lembut, dan menyerap keringat. Detail bahan tiap produk tertulis di halaman produk.</p></div></div></details>
+        <details class="box"><summary>Bisa bayar di tempat (COD)?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Bisa untuk produk ready stock, selama ekspedisi dan kota tujuan mendukung COD. Produk pre-order dibayar di awal.</p></div></div></details>
         <details class="box"><summary>Bisa pesan desain sendiri?<i aria-hidden="true">+</i></summary><div class="ans"><div><p>Bisa. Pilih produk "Custom Full Color 30s Combed", lalu kirim desainmu ke WhatsApp admin.</p></div></div></details>
       </div>
     </div>
@@ -105,7 +108,7 @@
   <section class="block">
     <div class="wrap">
       <div class="cta reveal">
-        <h2>Ada pertanyaan?<br>Chat admin!</h2>
+        <h2>Request artis?<br>Chat admin!</h2>
         <a class="btn" id="waCta" href="#" target="_blank" rel="noopener">Chat WhatsApp <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -114,9 +117,12 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> tihify</span>
-    <span>WhatsApp: <span class="sel" id="waText"></span></span>
-    <a href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia: tihistore</a>
+    <div class="f-row">
+      <span>© <span id="yr">2026</span> tihify</span>
+      <span>WhatsApp: <span class="sel" id="waText"></span></span>
+      <a href="https://www.tokopedia.com/tihistore" target="_blank" rel="noopener">Tokopedia: tihistore</a>
+    </div>
+    <p class="disclaimer">tihify menjual merchandise unofficial (fan-made). Semua nama artis, logo, dan karya terkait adalah milik pemiliknya masing-masing. tihify tidak berafiliasi dengan artis, label, maupun agensi mana pun.</p>
   </div>
 </footer>
 
@@ -133,6 +139,7 @@
       <span class="tag" id="mGenre"></span>
       <h2 id="mTitle"></h2>
       <div class="m-price" id="mPrice"></div>
+      <div class="po-box" id="mPo" hidden></div>
       <div id="mOpts"></div>
       <div class="m-qty">
         <span class="lbl">Jumlah</span>
@@ -164,6 +171,8 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data/produk.js"></script>
+<script src="data/produk-manual.js"></script>
+<script src="data/slides.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

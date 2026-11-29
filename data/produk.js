@@ -5,6 +5,8 @@ window.PRODUK = [
   "nama": "One Ok Rock Luxury Disease - Cover Art",
   "artis": "One Ok Rock",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos One Ok Rock Luxury Disease - Cover Art\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia All Size\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094439654589736-1.webp",
@@ -54,6 +56,8 @@ window.PRODUK = [
   "nama": "ThegazettE ( Live Tour 18 The NINTH )",
   "artis": "the GazettE",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos ThegazettE ( Live Tour 18 The NINTH )\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s Warna Abu-abu  dan 24s.Warna Black Reaktif premium (Harga Disesuaikan Dalam Varian) Tersedia Size S M L XL XXL\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094439835927848-1.webp",
@@ -124,6 +128,8 @@ window.PRODUK = [
   "nama": "Man With A Mission Wolves On Parade - Tour - 2023",
   "artis": "Man With A Mission",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Man With A Mission Wolves On Parade - Tour - 2023\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094440123434280-1.webp",
@@ -169,6 +175,8 @@ window.PRODUK = [
   "nama": "Asian Kungfu Generation (Feedback FIle-2)",
   "artis": "Asian Kung-Fu Generation",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Asian Kungfu Generation (Feedback FIle-2)\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s premium Tersedia Size S M L XL XXL\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094493335520552-1.webp"
@@ -202,6 +210,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Kaibutsu/Moster Cover Art )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Kaibutsu/Monster Cover Art )\n\nModel Reguler Unisex Lengan PendekBahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094498856928552-1.webp"
@@ -243,6 +253,8 @@ window.PRODUK = [
   "nama": "Grand Beatbox Battle Premium Cotton Combed 24s",
   "artis": "Grand Beatbox Battle",
   "genre": "Beatbox",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Grand Beatbox Battle Premium Cotton Combed 24s\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s dan 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094498891400488-1.webp",
@@ -313,6 +325,8 @@ window.PRODUK = [
   "nama": "New Jeans ( Custom 1 )",
   "artis": "NewJeans",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos NewJeans ( Custom 1 )\n\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094498892842280-1.webp",
@@ -357,6 +371,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Probably/Tabun Cover Art )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Probably/Tabun Cover Art )\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s Reaktif premium\n\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094498893366568-1.webp",
@@ -404,6 +420,8 @@ window.PRODUK = [
   "nama": "Aespa ( Spicy )",
   "artis": "aespa",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Aespa ( Spicy )\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094503594394920-1.webp"
@@ -445,6 +463,8 @@ window.PRODUK = [
   "nama": "Swissbeatbox All-Star Premium Cotton Combed",
   "artis": "Swissbeatbox",
   "genre": "Beatbox",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Swissbeatbox All-Star Premium Cotton Combed 24s\n\n- Bahan dari \"New State Apparel\" (Premium Cotton)\n- Tanpa Jahitan Samping\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton 24s (Harga Disesuaikan Dalam Varian)\n\n* Bahan Adem, Super Lembut & dapat menyerap keringat dengan baik\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094504115012904-1.webp",
@@ -515,6 +535,8 @@ window.PRODUK = [
   "nama": "One Ok Rock Luxury Disease - Asia Tour 2023",
   "artis": "One Ok Rock",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos One Ok Rock Luxury Disease - Asia Tour 2023\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia Size S M L XL XXL\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094505337193768-1.webp",
@@ -560,6 +582,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( E-Side Art Cover )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( E-Side Art Cover )\n\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s Reaktif premium\n- Tersedia Size S M L XL XXL\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094506472604968-1.webp",
@@ -614,6 +638,8 @@ window.PRODUK = [
   "nama": "Asian Kungfu Generation (Landmark Cover Album)",
   "artis": "Asian Kung-Fu Generation",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Asian Kungfu Generation (Landmark Cover Album)\n\n\n- Model Reguler Unisex Lengan Pendek\n- Menggunakan Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia all Size\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094506473325864-1.webp",
@@ -650,6 +676,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Halzion Art Cover )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Halzion Art Cover )\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia all Size\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094506473719080-1.webp",
@@ -696,6 +724,8 @@ window.PRODUK = [
   "nama": "Aespa - My World",
   "artis": "aespa",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Aespa - My World\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094506581787944-1.webp",
@@ -825,6 +855,8 @@ window.PRODUK = [
   "nama": "Yoasobi (The Blessing Cover Art)",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Yoasobi (The Blessing Cover Art)\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s White & 24s Black Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094515023414568-1.webp",
@@ -896,6 +928,8 @@ window.PRODUK = [
   "nama": "Asian Kungfu Generation (Dororo Cover Art)",
   "artis": "Asian Kung-Fu Generation",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Asian Kungfu Generation (Dororo Cover Art)\n\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s premium\n- Tersedia Size S M L XL XXL\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094515531777320-1.webp"
@@ -929,6 +963,8 @@ window.PRODUK = [
   "nama": "ThegazettE - NINTH Symbol",
   "artis": "the GazettE",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos ThegazettE - NINTH Symbol\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s & 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n- Tersedia Size S M L XL XXL\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094515876300072-1.webp",
@@ -1004,6 +1040,8 @@ window.PRODUK = [
   "nama": "Larc~en~ciel Over The Documentary 2015",
   "artis": "L'Arc~en~Ciel",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Larc~en~Ciel Over the Documentary 2015 - Warna Hitam\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia Size S M L XL XXL\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094515877348648-1.webp",
@@ -1048,6 +1086,8 @@ window.PRODUK = [
   "nama": "Asian Kungfu Generation Fun Club",
   "artis": "Asian Kung-Fu Generation",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Asian Kungfu Generation - Fun Club Cover Art\n\nModel Reguler Unisex Lengan PendekBahan 100% Cotton Combed 30s Pink & 24s Black Reaktif premium (Harga Disesuaikan Dalam Varian)Tersedia Size S M L XL XXL\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094516314473768-1.webp",
@@ -1119,6 +1159,8 @@ window.PRODUK = [
   "nama": "Aespa - Font 1",
   "artis": "aespa",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Aespa - Font 1\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094517444183336-1.webp",
@@ -1162,6 +1204,8 @@ window.PRODUK = [
   "nama": "Custom Full Color 30s Combed",
   "artis": "Custom",
   "genre": "Custom",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "✨ Kaos Custom Sablon DTF Full Color ✨100% Cotton Combed 30sTersedia All Size (Anak, Dewasa & Jumbo)Bahan kaos ini adem dan menyerap keringan dengan baik. Tidak bau, membuat Anda merasa nyaman sepanjang hari. Pilih ukuran kaos dan sablon sesuai kebutuhan di varian yang tersedia.Spesifikasi DesainFile gambar wajib beresolusi tinggi, minimal 300DPI.Untuk proses lebih lanjut, silakan chat admin.Pastikan untuk memberikan file gambar berkualitas tinggi untuk hasil sablon yang maksimal. Hubungi admin jika Anda membutuhkan bantuan lebih lanjut.",
   "foto": [
    "1732094517444707624-1.webp",
@@ -1296,6 +1340,8 @@ window.PRODUK = [
   "nama": "Bring Me the Horizon BMTH Vol.1",
   "artis": "Bring Me The Horizon",
   "genre": "Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Bring Me The Horizon BMTH Vol.1\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n\n\n* Bahan Adem, Lembut  dan dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094517446739240-1.webp",
@@ -1341,6 +1387,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Custom 1 )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Custom 1 )\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s Reaktif premium\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094517928953128-1.webp"
@@ -1382,6 +1430,8 @@ window.PRODUK = [
   "nama": "One Ok Rock Luxury Disease Tour 2023",
   "artis": "One Ok Rock",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos One Ok Rock Luxury Disease Tour\n\nModel Reguler Unisex Lengan PendekBahan 100% Cotton Combed 24s Reaktif premium\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094519381361960-1.webp",
@@ -1455,6 +1505,8 @@ window.PRODUK = [
   "nama": "Swissbeatbox Logo 1 Cotton Combed 24s Premium",
   "artis": "Swissbeatbox",
   "genre": "Beatbox",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Swissbeatbox Logo 1 Premium Cotton Combed\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s  amp; 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094519988946216-1.webp",
@@ -1525,6 +1577,8 @@ window.PRODUK = [
   "nama": "BOL4 (Someday Cover Art)",
   "artis": "BOL4",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos BOL4 (Someday Cover Art)\n\n\n- Warna Putih  - Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s premium\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094525576807720-1.webp"
@@ -1566,6 +1620,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Haruka Cover Art )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Haruka Cover Art )\n\nModel Reguler Unisex Lengan PendekBahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094525577332008-1.webp"
@@ -1607,6 +1663,8 @@ window.PRODUK = [
   "nama": "BOL4 - Asia Tour 2023 - Warna Putih",
   "artis": "BOL4",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos BOL4 Asia Tour 2023 Warna Putih\n\n\n- ModeL Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s premium\n- Tersedia Size S M L XL XXL\n\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094525977888040-1.webp"
@@ -1648,6 +1706,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( The Book Art Cover )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( The Book Art Cover )\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 24s Reaktif premium\n- Tersedia all Size\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094525978412328-1.webp",
@@ -1727,6 +1787,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Gunjou Cover Art )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Gunjou Cover Art )\n\nModel Reguler Unisex Lengan Pendek Bahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut  amp; dapat menyerap keringat * Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094525979526440-1.webp"
@@ -1768,6 +1830,8 @@ window.PRODUK = [
   "nama": "Asian Kungfu Generation Vol.1 Combed Pendek",
   "artis": "Asian Kung-Fu Generation",
   "genre": "J-Rock",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos Asian Kungfu Generation Vol.1\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s & 24s Reaktif premium (Harga Disesuaikan Dalam Varian)\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094536288339240-1.webp"
@@ -1853,6 +1917,8 @@ window.PRODUK = [
   "nama": "YOASOBI ( Gunjou Art Cover )",
   "artis": "YOASOBI",
   "genre": "J-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos YOASOBI ( Gunjou Art Cover )\n\nModel Reguler Unisex Lengan PendekMenggunakan Bahan 100% Cotton Combed 24s Reaktif premiumTersedia all Size\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094536289584424-1.webp",
@@ -1934,6 +2000,8 @@ window.PRODUK = [
   "nama": "1theK ( Entertainment Artists ) Logo",
   "artis": "1theK",
   "genre": "K-Pop",
+  "tipe": "Kaos",
+  "po": "",
   "desc": "Kaos 1theK ( Entertainment Artists ) Logo\n\n- Model Reguler Unisex Lengan Pendek\n- Bahan 100% Cotton Combed 30s Reaktif premium\n\n* Bahan Adem, Lembut & dapat menyerap keringat\n* Tanyakan ketersediaan Stock terlebih dahulu",
   "foto": [
    "1732094493335979304-1.webp",

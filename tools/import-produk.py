@@ -22,6 +22,10 @@ GENRE = [("YOASOBI", "YOASOBI", "J-Pop"), ("ONE OK ROCK", "One Ok Rock", "J-Rock
          ("GRAND BEATBOX", "Grand Beatbox Battle", "Beatbox"), ("BRING ME THE HORIZON", "Bring Me The Horizon", "Rock"),
          ("CUSTOM", "Custom", "Custom")]
 
+# kategori Seller Center → jenis merch di website
+TIPE = {"T-shirt": "Kaos", "Hoodies & Sweatshirts": "Hoodie", "Hoodies": "Hoodie", "Tote Bags": "Totebag", "Hats": "Topi",
+        "Caps": "Topi", "Stickers": "Sticker", "Keychains": "Gantungan kunci", "Posters": "Poster", "Jackets": "Jaket"}
+
 def bersihkan(s):
     s = re.sub(r"<br\s*/?>|</p>\s*<p>", "\n", s or "")
     s = html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")
@@ -57,6 +61,8 @@ def main(files):
         up = d["product_name"].upper().replace("~", "")
         artis, genre = next(((a, g) for k, a, g in GENRE if k in up), ("Lainnya", "Lainnya"))
         out.append(dict(id=pid, nama=re.sub(r"^Kaos\s+", "", d["product_name"]).strip(), artis=artis, genre=genre,
+                        tipe=TIPE.get(str(d.get("category", "")).split(" (")[0], "Merch"),
+                        po=(f"Pre-order {d['pre_order_time']} hari kerja" if d.get("pre_order_time") else ""),
                         desc=bersihkan(d["product_description"]), foto=foto, varian=p["varian"], tokopedia=d["toko_product_url"]))
     js = "/* Data produk tihify — dibuat otomatis dari export TikTok Shop/Tokopedia (tools/import-produk.py). */\n"
     js += "window.PRODUK = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n"
