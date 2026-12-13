@@ -41,12 +41,14 @@
   D.slides.forEach(s => { const k = KOLEKSI[s.koleksi]; if (k && !k.poster) Object.assign(k, { poster: src(s.banner || (s.foto || [])[0] || ""), sub: s.sub || "" }); });
   const minMax = p => { const h = p.varian.map(v => v[1]); return [Math.min(...h), Math.max(...h)]; };
 
-  /* Artis: urutan mengikuti content/artis.json; artis tanpa produk tampil disembunyikan */
+  /* Artis: urutan mengikuti content/artis.json; artis tanpa produk tampil disembunyikan.
+     Produk koleksi khusus tidak dihitung di artis: hanya tampil di koleksinya & "Semua". */
+  const REGULER = PRODUK.filter(p => !p.koleksi);
   const urut = D.artis.map(a => a.nama);
-  const namaArtis = [...new Set([...urut, ...PRODUK.map(p => p.artis)])].filter(n => PRODUK.some(p => p.artis === n));
+  const namaArtis = [...new Set([...urut, ...PRODUK.map(p => p.artis)])].filter(n => REGULER.some(p => p.artis === n));
   const ARTIS = namaArtis.map(nama => {
     const meta = D.artis.find(a => a.nama === nama) || {};
-    const list = PRODUK.filter(p => p.artis === nama);
+    const list = REGULER.filter(p => p.artis === nama);
     return { nama, list, foto: src(meta.foto) || (list.find(p => p.foto[0] && !p.koleksi) || list.find(p => p.foto[0]) || {}).foto?.[0] || "", po: list.some(p => p.preorder) };
   });
   const artisOf = n => ARTIS.find(a => a.nama === n);
@@ -210,7 +212,7 @@
     </button>`;
   }
   function render() {
-    const list = PRODUK.filter(p => (!koleksi || p.koleksi === koleksi) && (artis === "Semua" || p.artis === artis) && (jenis === "Semua" || p.jenis === jenis) && (!hanyaPO || p.preorder) &&
+    const list = PRODUK.filter(p => (!koleksi || p.koleksi === koleksi) && (artis === "Semua" || (p.artis === artis && !p.koleksi)) && (jenis === "Semua" || p.jenis === jenis) && (!hanyaPO || p.preorder) &&
       (!q || (p.nama + " " + p.artis + " " + p.jenis).toLowerCase().includes(q)));
     $("#catTitle").textContent = koleksi ? KOLEKSI[koleksi].list[0].artis : (artis === "Semua" ? katalogJudul : artis);
     $("#chips2").querySelectorAll("[data-kol]").forEach(x => x.setAttribute("aria-pressed", x.dataset.kol === koleksi));
