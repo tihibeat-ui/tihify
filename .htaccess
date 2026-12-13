@@ -1,0 +1,33 @@
+# tihify di hosting Hostinger (Apache/LiteSpeed)
+Options -Indexes
+DirectoryIndex index.html
+
+# File & folder yang tidak untuk publik
+RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(tools|design)/
+<FilesMatch "\.(md|py|yml|yaml|sqlite3|log)$">
+  Require all denied
+</FilesMatch>
+
+# Alamat pendek halaman login
+RewriteEngine On
+RewriteRule ^masuk/?$ masuk.html [L]
+
+# HTTPS wajib
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

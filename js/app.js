@@ -9,17 +9,25 @@
   const BG = ["var(--a3)", "var(--a1)", "var(--a4)", "var(--a2)"];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Ambil isi ---------- */
+  /* ---------- Ambil isi: database (api/isi.php) dulu, cadangan content/*.json ---------- */
   const ambil = f => fetch("content/" + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
-  let D;
+  let D, ADMIN = null;
   try {
-    const [produk, artis, slides, halaman, pengaturan] = await Promise.all(
-      ["produk.json", "artis.json", "slides.json", "halaman.json", "pengaturan.json"].map(ambil));
-    D = { produk: produk.produk || [], artis: artis.artis || [], slides: slides.slides || [], halaman, pengaturan };
-  } catch (e) {
-    console.error(e);
-    $("#grid").innerHTML = `<div class="empty box">Katalog gagal dimuat. Muat ulang halaman, atau chat admin.</div>`;
-    return;
+    const r = await fetch("api/isi.php", { cache: "no-store", credentials: "same-origin" });
+    const j = r.ok && /json/.test(r.headers.get("content-type") || "") ? await r.json() : null;
+    if (!j || !j.ok || !j.produk) throw new Error("api");
+    ADMIN = j.admin || null;
+    D = { produk: j.produk.produk || [], artis: j.artis?.artis || [], slides: j.slides?.slides || [], halaman: j.halaman || {}, pengaturan: j.pengaturan || {}, versi: j.versi || {}, raw: j };
+  } catch (_) {
+    try {
+      const [produk, artis, slides, halaman, pengaturan] = await Promise.all(
+        ["produk.json", "artis.json", "slides.json", "halaman.json", "pengaturan.json"].map(ambil));
+      D = { produk: produk.produk || [], artis: artis.artis || [], slides: slides.slides || [], halaman, pengaturan };
+    } catch (e) {
+      console.error(e);
+      $("#grid").innerHTML = `<div class="empty box">Katalog gagal dimuat. Muat ulang halaman, atau chat admin.</div>`;
+      return;
+    }
   }
   const S = { nama_toko: "tihify", whatsapp: "", tokopedia: "https://www.tokopedia.com/tihistore", tema: "bold-pop", slide_detik: 6, lagu: {}, ...D.pengaturan };
   const H = D.halaman || {};
@@ -29,7 +37,7 @@
   window.tihifyTema(temaUji || S.tema);
 
   /* ---------- Normalisasi produk ---------- */
-  const PRODUK = D.produk.filter(p => p && p.tampil !== false && p.id && p.nama && (p.varian || []).length)
+  const PRODUK = D.produk.filter(p => p && (ADMIN || p.tampil !== false) && p.id && p.nama && (p.varian || []).length)
     .map(p => ({ jenis: "Lainnya", preorder: "", deskripsi: "", tokopedia: "", harga_coret: 0, artis: "Lainnya", ...p,
       stok: p.stok === "" || p.stok == null || isNaN(p.stok) ? null : Math.max(0, Math.floor(Number(p.stok))),
       foto: (p.foto || []).map(src).filter(Boolean),
@@ -89,10 +97,10 @@
   const findVar = (p, sel) => p.varian.find(v => parts(v[0]).every((x, i) => x === sel[i]));
 
   /* ---------- Slider ---------- */
-  const slides = D.slides.filter(s => s.tampil !== false && s.judul).map(s => ({ ...s, a: artisOf(s.artis) }));
+  const slides = D.slides.map((s, si) => ({ ...s, si })).filter(s => s && (ADMIN || s.tampil !== false) && s.judul).map(s => ({ ...s, a: artisOf(s.artis) }));
   let cur = 0;
   $("#slides").innerHTML = slides.map((s, i) => {
-    if (s.banner) return `<article class="slide banner${s.teks_di_poster ? "" : " ada-teks"}${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}');--fokus:${/^[\d.]+% [\d.]+%$/.test(s.fokus || "") ? s.fokus : "50% 50%"}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+    if (s.banner) return `<article data-si="${s.si}" class="slide banner${s.teks_di_poster ? "" : " ada-teks"}${s.tampil === false ? " hid" : ""}${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}');--fokus:${/^[\d.]+% [\d.]+%$/.test(s.fokus || "") ? s.fokus : "50% 50%"}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <img class="bn" src="${esc(src(s.banner))}" alt="${esc([s.artis, s.judul, s.sub].filter(Boolean).join(" — "))}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>
       ${KOLEKSI[s.koleksi] ? `<button type="button" class="bn-prod" data-koleksi="${esc(s.koleksi)}" aria-label="Lihat koleksi ${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${KOLEKSI[s.koleksi].list.filter(p => p.foto[0]).slice(0, 2).map(p => `<span class="ph"><img src="${esc(p.foto[0])}" alt="" width="300" height="300" ${i ? 'loading="lazy"' : ""}></span>`).join("")}</button>` : ""}
       ${s.label ? `<span class="bn-tag">${esc(s.label)}</span>` : ""}
@@ -103,7 +111,7 @@
     const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.filter(p => !p.koleksi || p.koleksi === s.koleksi).map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
     const warna = /^aksen[1-4]$/.test(s.warna) ? s.warna : "aksen1";
     const tombol = s.tombol || (s.artis ? `Lihat merch ${s.artis}` : "Lihat katalog");
-    return `<article class="slide ${warna}${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+    return `<article data-si="${s.si}" class="slide ${warna}${s.tampil === false ? " hid" : ""}${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <div class="txt">
         <span class="label">${esc(s.label || "NEW")}</span>
         <span class="artist">${esc(s.artis || "")}</span>
@@ -200,7 +208,7 @@
     const [lo, hi] = minMax(p);
     const n = PRODUK.indexOf(p);
     const coret = Number(p.harga_coret) > lo ? `<s>${rp(p.harga_coret)}</s>` : (lo !== hi ? "<small>mulai</small>" : "");
-    return `<button type="button" class="card in" style="--i:${Math.min(i, 12)}" data-open="${esc(p.id)}" aria-label="Lihat ${esc(p.nama)}">
+    return `<button type="button" class="card in${p.tampil === false ? " hid" : ""}" style="--i:${Math.min(i, 12)}" data-open="${esc(p.id)}" aria-label="Lihat ${esc(p.nama)}">
       <div class="thumb" style="--bgc:${BG[n % BG.length]}">
         ${p.foto[0] ? `<img src="${esc(p.foto[0])}" alt="" loading="lazy" width="400" height="400">` : ""}
         <span class="tag">${esc(p.jenis)}</span>
@@ -472,4 +480,12 @@
   if (kolDariHash()) pickKoleksi(kolDariHash(), true);
   addEventListener("hashchange", () => { const k = kolDariHash(); if (k && k !== koleksi) pickKoleksi(k, true); });
   addEventListener("hashchange", () => { if (location.hash.startsWith("#p-") && byId[location.hash.slice(3)] && M.p?.id !== location.hash.slice(3)) openProduct(location.hash.slice(3)); });
+
+  /* ---------- Mode edit (hanya bila admin sudah masuk) ---------- */
+  if (ADMIN) {
+    window.TIHIFY = { D, ADMIN, slides, ARTIS, PRODUK, KOLEKSI, src, esc, rp };
+    const v = (document.querySelector('script[src*="js/app.js"]')?.src.match(/v=(\d+)/) || [])[1] || Date.now();
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/admin.css?v=" + v; document.head.append(l);
+    const sc = document.createElement("script"); sc.src = "js/admin.js?v=" + v; document.body.append(sc);
+  }
 })();

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Masuk · tihify</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#FFE14A;color:#111;font:16px/1.45 system-ui,sans-serif}
+.kartu{width:min(400px,100%);background:#fff;border:3px solid #111;box-shadow:8px 8px 0 #111;padding:24px}
+.logo{font:900 30px system-ui,sans-serif;letter-spacing:-1px;margin:0 0 4px;text-decoration:none;color:#111;display:inline-block}
+h1{font:900 20px system-ui,sans-serif;text-transform:uppercase;margin:12px 0 4px}
+p{margin:0 0 16px;color:#3d3a2a;font-size:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:13px;margin-bottom:12px}
+input{width:100%;border:2px solid #111;padding:11px;font:16px system-ui,sans-serif;border-radius:0}
+input:focus{outline:3px solid #FF4D8D;outline-offset:0}
+button{width:100%;padding:13px;border:2px solid #111;background:#FF4D8D;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #111;margin-top:4px}
+button:disabled{opacity:.6}
+.pesan{min-height:1.4em;font-weight:700;color:#c0003a;margin:10px 0 0;font-size:14px}
+.ganti{display:block;margin-top:16px;font-size:13px;color:#111;text-align:center}
+[hidden]{display:none!important}
+small{font-weight:400;color:#555}
+</style>
+</head>
+<body>
+<main class="kartu">
+  <a class="logo" href="./">tihify</a>
+  <form id="fMasuk" hidden>
+    <h1>Masuk admin</h1>
+    <p>Setelah masuk, halaman toko tampil dengan tombol ✎ untuk mengedit.</p>
+    <label>Username<input name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Masuk</button>
+    <p class="pesan" role="alert"></p>
+    <a class="ganti" href="#setup">Lupa password / buat akun baru</a>
+  </form>
+  <form id="fSetup" hidden>
+    <h1 id="setupJudul">Buat akun admin</h1>
+    <p>Kode setup ada di File Manager hosting: folder <b>tihify-data</b> (sejajar dengan public_html), file <b>kode-setup.txt</b>. Username yang sudah ada = reset password.</p>
+    <label>Kode setup<input name="kode" autocomplete="one-time-code" autocapitalize="characters" required></label>
+    <label>Username <small>huruf kecil/angka, min. 3</small><input name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password <small>min. 8 karakter</small><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button type="submit">Simpan & masuk</button>
+    <p class="pesan" role="alert"></p>
+    <a class="ganti" href="#" id="keMasuk">← Kembali ke halaman masuk</a>
+  </form>
+</main>
+<script src="js/masuk.js"></script>
+</body>
+</html>

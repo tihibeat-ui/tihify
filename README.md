@@ -32,6 +32,32 @@ Token = kunci admin. Jangan dibagikan atau ditaruh di repo. Bila bocor, hapus di
 
 Tambahkan `?tema=pastel`, `?tema=mewah`, `?tema=minimalis`, atau `?tema=bold-pop` di belakang alamat website.
 
+## Mode edit (hosting Hostinger, PHP + SQLite)
+
+Di hosting Hostinger, website bisa diedit langsung di halamannya:
+
+1. Buka **https://tihify.id/masuk** → masuk dengan username & password admin.
+2. Halaman toko tampil seperti biasa, ditambah tombol **✎** di slide, kartu artis, dan produk, serta bar admin di bawah
+   (+ Produk, + Slide, + Artis, Teks halaman, Pengaturan, Akun, Keluar).
+3. **Simpan** = langsung tayang (tanpa menunggu deploy). Produk/slide yang disembunyikan tetap terlihat pudar untuk admin.
+
+| Path | Isi |
+|---|---|
+| `api/isi.php` | Semua isi website (JSON) dari database |
+| `api/simpan.php` | Simpan satu bagian isi (admin + token CSRF); versi lama masuk tabel `riwayat` (100 terakhir) |
+| `api/unggah.php` | Unggah foto → `media/` (otomatis WebP, maks. 1600 px) |
+| `api/akun.php` | Masuk, keluar, buat akun / reset password (wajib kode setup), ganti password |
+| `api/cadangan.php` | Unduh cadangan semua isi (JSON) |
+| `masuk.html`, `js/masuk.js` | Halaman masuk |
+| `js/admin.js`, `css/admin.css` | Mode edit (dimuat hanya untuk admin) |
+
+- Database: `tihify-data/tihify.sqlite3` **di luar** `public_html` (sejajar). Saat pertama dibuka, isi diimpor dari `content/*.json`.
+- `content/*.json` tetap jadi cadangan bila database tidak bisa dibuka (dan isi untuk GitHub Pages).
+- Akun admin pertama: buka `/masuk`, isi **kode setup** dari file `tihify-data/kode-setup.txt` (lihat lewat File Manager hPanel).
+  Lupa password: `/masuk#setup` dengan kode yang sama dan username yang sama.
+- Foto unggahan ada di `media/` (tidak masuk Git). Ikutkan `media/` dan `tihify-data/` saat backup manual.
+- Uji lokal: `TIHIFY_DATA=/tmp/tihify-data php -S 127.0.0.1:8078` lalu buka http://127.0.0.1:8078/masuk.html
+
 ## Struktur
 
 | Path | Isi |
