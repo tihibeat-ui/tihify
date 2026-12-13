@@ -1,0 +1,57 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "tihify",
+    "title": "tihify — Unofficial Merch",
+    "version": "1.0.0"
+  },
+  "description": "Read-only catalog of tihify, an Indonesian online store for unofficial (fan-made) band & musician merch: search products, variants and IDR prices, artists, store info, and prepare a WhatsApp order message.",
+  "websiteUrl": "https://tihify.id/",
+  "documentationUrl": "https://tihify.id/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://tihify.id/mcp"
+  },
+  "endpoints": [
+    {
+      "type": "streamable-http",
+      "url": "https://tihify.id/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search the catalog by keyword, artist, type or pre-order status."
+    },
+    {
+      "name": "get_product",
+      "description": "Full product details: variants, IDR prices, description, photos, availability."
+    },
+    {
+      "name": "list_artists",
+      "description": "Artists/bands with merch and their product counts."
+    },
+    {
+      "name": "store_info",
+      "description": "Contact details, how to order, FAQ and disclaimer."
+    },
+    {
+      "name": "create_whatsapp_order",
+      "description": "Build an order message, subtotal and wa.me link that the buyer sends themselves."
+    }
+  ],
+  "contact": {
+    "email": "cs@tihify.id"
+  }
+}

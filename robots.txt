@@ -1,4 +1,9 @@
+# Content Signals (https://contentsignals.org/):
+#   search   = boleh diindeks & ditampilkan di hasil pencarian
+#   ai-input = boleh dipakai agen/AI untuk menjawab pertanyaan (dengan sumber)
+#   ai-train = tidak boleh dipakai untuk melatih model AI
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /masuk

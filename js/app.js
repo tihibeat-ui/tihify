@@ -115,7 +115,7 @@
       <div class="txt">
         <span class="label">${esc(s.label || "NEW")}</span>
         <span class="artist">${esc(s.artis || "")}</span>
-        ${i === 0 ? `<h1>${esc(s.judul)}</h1>` : `<h2>${esc(s.judul)}</h2>`}
+        <h2>${esc(s.judul)}</h2>
         <p>${esc(s.sub || "")}</p>
         <button class="btn" type="button" ${KOLEKSI[s.koleksi] ? `data-koleksi="${esc(s.koleksi)}"` : `data-artis="${esc(s.a ? s.artis : "Semua")}"`} ${i ? 'tabindex="-1"' : ""}>${esc(tombol)} <span aria-hidden="true">→</span></button>
       </div>
@@ -421,6 +421,7 @@
   /* ---------- Kontak ---------- */
   const wa = String(S.whatsapp || "").replace(/\D/g, "").replace(/^0/, "62");
   $("#waText").textContent = wa ? "+" + wa.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, "$1 $2-$3-$4") : "-";
+  if (wa) $("#waText").href = "https://wa.me/" + wa;
   $("#waCta").href = waLink(`Halo ${S.nama_toko}, saya mau tanya / request merch.`);
 
   /* ---------- Pemutar lagu: YouTube / YouTube Music / Spotify ---------- */

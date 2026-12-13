@@ -1,11 +1,11 @@
 # tihify di hosting Hostinger (Apache/LiteSpeed)
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex index.php index.html
 
 # File & folder yang tidak untuk publik
 RedirectMatch 404 /\.git
 RedirectMatch 404 ^/(tools|design)/
-<FilesMatch "\.(md|py|yml|yaml|sqlite3|log)$">
+<FilesMatch "(^README\.md|\.py|\.yml|\.yaml|\.sqlite3|\.log)$">
   Require all denied
 </FilesMatch>
 
@@ -13,8 +13,13 @@ RedirectMatch 404 ^/(tools|design)/
 RewriteEngine On
 RewriteRule ^masuk/?$ masuk.html [L]
 
-# Sitemap dibuat otomatis dari database
+# Sumber untuk mesin/agen (dibuat otomatis dari database)
 RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+RewriteRule ^llms\.txt$ api/md.php?jenis=llms [L,QSA]
+RewriteRule ^index\.md$ api/md.php [L,QSA]
+RewriteRule ^mcp/?$ api/mcp.php [L]
+# Beranda lewat index.php (JSON-LD, Markdown untuk Accept: text/markdown, header Link)
+RewriteRule ^index\.html$ index.php [L,QSA]
 
 # HTTPS wajib
 RewriteCond %{HTTPS} off
@@ -33,4 +38,8 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   <FilesMatch "\.(html|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  <Files "server-card.json">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Content-Type "application/json; charset=utf-8"
+  </Files>
 </IfModule>

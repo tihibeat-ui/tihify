@@ -13,6 +13,7 @@ $produk = isset($rows['produk']) ? (json_decode($rows['produk']['data'], true)['
 $slug = fn($t) => trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', (string)$t) ?: (string)$t)), '-');
 
 $url = [[$base, max(array_map($tgl, KUNCI_ISI)), 'daily', '1.0']];
+foreach (['tentang.html', 'kontak.html', 'ketentuan.html'] as $h) $url[] = [$base . $h, date('Y-m-d', (int)@filemtime(AKAR . "/$h") ?: time()), 'monthly', '0.5'];
 $kol = [];
 foreach ($produk as $p) {
   if (!is_array($p) || ($p['tampil'] ?? true) === false || empty($p['id']) || empty($p['nama'])) continue;

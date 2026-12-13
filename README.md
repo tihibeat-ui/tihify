@@ -37,6 +37,22 @@ Website diedit langsung di halamannya:
 - Foto unggahan ada di `tihify-data/media/` (di luar `public_html`, tidak tertimpa deploy, tidak masuk Git). Backup: tombol **Akun → Unduh cadangan** + backup hPanel (folder `tihify-data/`).
 - Uji lokal: `TIHIFY_DATA=/tmp/tihify-data php -S 127.0.0.1:8078` lalu buka http://127.0.0.1:8078/masuk.html
 
+## Untuk mesin & agen AI
+
+| Alamat | Isi | File |
+|---|---|---|
+| `/` | Beranda + JSON-LD (Organization/OnlineStore, WebSite, ItemList produk, FAQPage); `?p=<id>` = judul, preview & JSON-LD Product. Header `Link` ke llms.txt/Markdown/sitemap/server card | `index.php` (membaca `index.html`) |
+| `/` dengan `Accept: text/markdown`, `/index.md` | Versi Markdown (katalog, harga, cara pesan, FAQ) | `index.php`, `api/md.php` |
+| `/llms.txt` | Ringkasan situs untuk LLM | `api/md.php?jenis=llms` |
+| `/sitemap.xml` | Beranda, halaman info, produk, koleksi | `api/sitemap.php` |
+| `/mcp` | MCP server (Streamable HTTP, hanya-baca): search_products, get_product, list_artists, store_info, create_whatsapp_order | `api/mcp.php` |
+| `/.well-known/mcp/server-card.json` | MCP Server Card | statis |
+| WebMCP | Alat di browser (`navigator.modelContext`) | `js/webmcp.js` |
+| `/robots.txt` | `Content-Signal: search=yes, ai-input=yes, ai-train=no` | statis |
+| `tentang.html`, `kontak.html`, `ketentuan.html` | Tentang, Kontak, Syarat & Ketentuan | statis (`css/halaman.css`) |
+
+Isi untuk mesin dibuat dari database lewat `api/_konten.php`, jadi ikut berubah saat produk diedit.
+
 ## Struktur
 
 | Path | Isi |
