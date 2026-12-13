@@ -47,7 +47,7 @@
   const ARTIS = namaArtis.map(nama => {
     const meta = D.artis.find(a => a.nama === nama) || {};
     const list = PRODUK.filter(p => p.artis === nama);
-    return { nama, list, foto: src(meta.foto) || (list.find(p => p.foto[0]) || {}).foto?.[0] || "", po: list.some(p => p.preorder) };
+    return { nama, list, foto: src(meta.foto) || (list.find(p => p.foto[0] && !p.koleksi) || list.find(p => p.foto[0]) || {}).foto?.[0] || "", po: list.some(p => p.preorder) };
   });
   const artisOf = n => ARTIS.find(a => a.nama === n);
 
@@ -96,7 +96,7 @@
       ${KOLEKSI[s.koleksi] ? `<button class="btn bn-btn" type="button" data-koleksi="${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat koleksi`)} <span aria-hidden="true">→</span></button>`
         : s.a ? `<button class="btn bn-btn" type="button" data-artis="${esc(s.artis)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat merch ${s.artis}`)} <span aria-hidden="true">→</span></button>` : ""}</article>`;
     const fotoSlide = (s.foto || []).map(src).filter(Boolean);
-    const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
+    const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.filter(p => !p.koleksi || p.koleksi === s.koleksi).map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
     const warna = /^aksen[1-4]$/.test(s.warna) ? s.warna : "aksen1";
     const tombol = s.tombol || (s.artis ? `Lihat merch ${s.artis}` : "Lihat katalog");
     return `<article class="slide ${warna}${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
