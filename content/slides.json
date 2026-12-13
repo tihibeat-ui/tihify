@@ -2,6 +2,20 @@
   "slides": [
     {
       "tampil": true,
+      "label": "PRE-ORDER",
+      "artis": "L'Arc~en~Ciel",
+      "judul": "35th Anniversary",
+      "sub": "Rayakan 35 tahun L'Arc~en~Ciel (1991–2026). Kaos edisi pelangi, hitam & putih, sistem pre-order.",
+      "warna": "aksen1",
+      "foto": [
+        "/img/produk/larc-35th-1.webp",
+        "/img/produk/larc-35th-3.webp",
+        "/img/produk/larc-35th-4.webp"
+      ],
+      "tombol": "Ikut pre-order"
+    },
+    {
+      "tampil": true,
       "label": "J-ROCK LEGEND",
       "artis": "L'Arc~en~Ciel",
       "judul": "Over The L'Arc~en~Ciel",
