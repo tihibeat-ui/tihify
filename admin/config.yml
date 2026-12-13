@@ -11,8 +11,8 @@ backend:
     uploadMedia: "Admin: unggah “{{path}}”"
     deleteMedia: "Admin: hapus “{{path}}”"
 
-site_url: https://tihibeat-ui.github.io/tihify/
-display_url: https://tihibeat-ui.github.io/tihify/
+site_url: https://tihify.id/
+display_url: https://tihify.id/
 logo:
   src: ../img/favicon.svg
 media_folder: img/produk

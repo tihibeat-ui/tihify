@@ -3,7 +3,7 @@
 Website **tihify**: toko merch unofficial (fan-made) band & musisi J-Rock, J-Pop, K-Pop, dan global.
 Situs statis (HTML + CSS + JS) di GitHub Pages. Isi website diedit lewat halaman **/admin**.
 
-Alamat: https://tihibeat-ui.github.io/tihify/ · Admin: https://tihibeat-ui.github.io/tihify/admin/
+Alamat: https://tihify.id/ · Admin: https://tihify.id/admin/
 
 ## Halaman admin
 
