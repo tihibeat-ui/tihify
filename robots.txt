@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /masuk
+Disallow: /masuk.html
+Allow: /api/foto.php
+
+Sitemap: https://tihify.id/sitemap.xml
