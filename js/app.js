@@ -87,7 +87,8 @@
     if (s.banner) return `<article class="slide banner${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <img class="bn" src="${esc(src(s.banner))}" alt="${esc([s.artis, s.judul, s.sub].filter(Boolean).join(" — "))}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>
       ${s.label ? `<span class="bn-tag">${esc(s.label)}</span>` : ""}
-      <div class="bn-txt" aria-hidden="true"><span class="artist">${esc(s.artis || "")}</span><b>${esc(s.judul)}</b>${s.sub ? `<p>${esc(s.sub)}</p>` : ""}</div></article>`;
+      <div class="bn-txt" aria-hidden="true"><span class="artist">${esc(s.artis || "")}</span><b>${esc(s.judul)}</b>${s.sub ? `<p>${esc(s.sub)}</p>` : ""}</div>
+      ${s.a ? `<button class="btn bn-btn" type="button" data-artis="${esc(s.artis)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat merch ${s.artis}`)} <span aria-hidden="true">→</span></button>` : ""}</article>`;
     const fotoSlide = (s.foto || []).map(src).filter(Boolean);
     const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
     const warna = /^aksen[1-4]$/.test(s.warna) ? s.warna : "aksen1";

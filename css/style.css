@@ -140,6 +140,7 @@ h1,h2,h3{font-family:var(--d);font-weight:var(--hw);margin:0;line-height:var(--l
 .slide.banner{display:block;padding:0;background:#111;aspect-ratio:16/9}
 .slide.banner .bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .slide .bn-txt{display:none}
+.slide .bn-btn{position:absolute;right:24px;bottom:22px;z-index:6}
 .slider.on-banner .dots button{border-color:#fff;background:transparent}
 .slider.on-banner .dots button[aria-selected="true"]{background:#fff}
 .slide .bn-tag{position:absolute;right:16px;top:16px;z-index:5;font-family:var(--d);font-weight:var(--hw);font-size:16px;background:var(--hot);color:var(--on-hot);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:8px 12px;box-shadow:var(--sh-sm);--r0:4deg;animation:wob 3.4s ease-in-out infinite}
@@ -361,6 +362,7 @@ details[open] .ans{grid-template-rows:1fr}
   .slide .bn-tag{font-size:12px;padding:6px 9px;right:10px;top:10px}
   .slide.banner .bn-tag{position:static;align-self:flex-start;margin:18px 20px 0}
   .slide.banner .bn-txt{padding-top:14px}
+  .slide .bn-btn{position:static;align-self:flex-start;margin:16px 20px 0}
   .slide .po-stamp{font-size:13px;padding:6px 10px;right:-30px;bottom:12%}
   .s-ctrl{left:20px}
   .artists{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

@@ -1,6 +1,28 @@
 {
   "produk": [
     {
+      "id": "larc-35th-gantungan-kunci",
+      "nama": "L'Arc~en~Ciel 35th L'Anniversary – Gantungan Kunci Akrilik",
+      "artis": "L'Arc~en~Ciel",
+      "jenis": "Gantungan kunci",
+      "tampil": true,
+      "baru": true,
+      "preorder": "Estimasi kirim sebelum konser 27 Maret 2027. Konfirmasi jadwal lewat WhatsApp.",
+      "harga_coret": 0,
+      "foto": [
+        "/img/produk/larc-35th-gantungan-kunci-1.webp"
+      ],
+      "varian": [
+        {
+          "pilihan": "Satu model",
+          "harga": 49000
+        }
+      ],
+      "deskripsi": "Gantungan kunci akrilik L'Arc~en~Ciel edisi 35th L'Anniversary Tour -BEYOND- in Jakarta.\n\n- Depan: tulisan L'Arc-en-Ciel (putih) + charm L'35\n- Belakang: logo L'Arc-en-Ciel (hitam)\n- Ring kunci + pengait putar\n\n* Sistem pre-order\n* Merch unofficial (fan-made)",
+      "tokopedia": "",
+      "sumber": "manual"
+    },
+    {
       "id": "1732094439654589736",
       "nama": "One Ok Rock Luxury Disease - Cover Art",
       "artis": "One Ok Rock",
