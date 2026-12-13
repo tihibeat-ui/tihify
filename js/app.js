@@ -93,6 +93,7 @@
   $("#slides").innerHTML = slides.map((s, i) => {
     if (s.banner) return `<article class="slide banner${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}')" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <img class="bn" src="${esc(src(s.banner))}" alt="${esc([s.artis, s.judul, s.sub].filter(Boolean).join(" — "))}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>
+      ${KOLEKSI[s.koleksi] ? `<button type="button" class="bn-prod" data-koleksi="${esc(s.koleksi)}" aria-label="Lihat koleksi ${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${KOLEKSI[s.koleksi].list.filter(p => p.foto[0]).slice(0, 2).map(p => `<span class="ph"><img src="${esc(p.foto[0])}" alt="" width="300" height="300" ${i ? 'loading="lazy"' : ""}></span>`).join("")}</button>` : ""}
       ${s.label ? `<span class="bn-tag">${esc(s.label)}</span>` : ""}
       <div class="bn-txt" aria-hidden="true"><span class="artist">${esc(s.artis || "")}</span><b>${esc(s.judul)}</b>${s.sub ? `<p>${esc(s.sub)}</p>` : ""}</div>
       ${KOLEKSI[s.koleksi] ? `<button class="btn bn-btn" type="button" data-koleksi="${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat koleksi`)} <span aria-hidden="true">→</span></button>`
