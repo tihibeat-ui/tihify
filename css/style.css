@@ -317,6 +317,15 @@ details[open] .ans{grid-template-rows:1fr}
 .qty span{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .m-actions{display:flex;flex-wrap:wrap;gap:12px}
 .m-actions .btn{flex:1 1 200px}
+.m-actions .share-btn{flex:0 1 auto}
+.m-actions [hidden]{display:none}
+.share-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px;background:var(--surface);color:var(--fg);border:var(--bw) solid var(--line);border-radius:var(--r-sm)}
+.share-box[hidden]{display:none}
+.share-box .lbl{width:100%;font-weight:700;font-size:13px}
+.share-box a,.share-box button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:var(--bw) solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--fg);text-decoration:none;cursor:pointer}
+.share-box .share-url{flex:1 1 100%;min-width:0;font:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--muted)}
+.kh-act{display:flex;flex-wrap:wrap;gap:8px}
+.kol-head .share-box{flex:1 1 100%}
 .m-desc{white-space:pre-line;font-weight:500;margin:0;font-size:15px;border-top:var(--bw) solid var(--line);padding-top:14px}
 
 /* Keranjang */

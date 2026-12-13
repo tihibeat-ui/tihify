@@ -37,6 +37,7 @@
   const byId = Object.fromEntries(PRODUK.map(p => [p.id, p]));
   /* Koleksi: produk dengan kolom "koleksi" yang sama; poster & keterangan diambil dari slide yang memakai koleksi itu */
   const KOLEKSI = {};
+  const slug = t => String(t).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   PRODUK.forEach(p => { if (p.koleksi) (KOLEKSI[p.koleksi] ||= { nama: p.koleksi, list: [] }).list.push(p); });
   D.slides.forEach(s => { const k = KOLEKSI[s.koleksi]; if (k && !k.poster) Object.assign(k, { poster: src(s.banner || (s.foto || [])[0] || ""), sub: s.sub || "" }); });
   const minMax = p => { const h = p.varian.map(v => v[1]); return [Math.min(...h), Math.max(...h)]; };
@@ -169,6 +170,8 @@
   $("#chips2").hidden = !$("#chips2").children.length;
   function pickKoleksi(k, scroll) {
     koleksi = KOLEKSI[k] ? k : ""; artis = "Semua";
+    const h = koleksi ? "#k-" + slug(koleksi) : "";
+    if (location.hash !== h && (koleksi || location.hash.startsWith("#k-"))) history.replaceState(null, "", location.pathname + location.search + h);
     $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === "Semua"));
     render();
     if (scroll) $("#produk").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -222,7 +225,8 @@
     if (K) {
       kh.style.setProperty("--bn", K.poster ? `url("${new URL(K.poster, location.href).href}")` : "none");
       kh.innerHTML = `<div class="kh-in"><span class="kh-lbl">Koleksi khusus</span><b>${esc(K.nama)}</b>${K.sub ? `<p>${esc(K.sub)}</p>` : ""}<small>${K.list.length} produk</small></div>
-        <button type="button" class="kh-x" data-tutup>× Lihat semua merch</button>`;
+        <div class="kh-act"><button type="button" class="kh-x" data-share aria-expanded="false">↗ Bagikan</button><button type="button" class="kh-x" data-tutup>× Lihat semua merch</button></div>
+        <div class="share-box" id="kolShare" hidden></div>`;
     }
     $("#grid").innerHTML = list.length ? list.map(card).join("") :
       `<div class="empty box">Belum ada merch yang cocok. Coba artis lain, atau chat admin untuk request.</div>`;
@@ -253,6 +257,7 @@
   function openProduct(id) {
     const p = byId[id]; if (!p) return;
     M.p = p; M.qty = 1; M.dims = dims(p);
+    $("#mShareBox").hidden = true; $("#mShare").setAttribute("aria-expanded", "false");
     M.sel = parts(p.varian[0][0]);
     $("#mGenre").textContent = p.jenis + " · " + p.artis;
     $("#mTitle").textContent = p.nama;
@@ -318,9 +323,39 @@
     toast(`${M.p.nama} (${v[0]}) masuk keranjang`);
     closeModal();
   });
-  function closeModal() { hide($("#modal")); M.p = null; if (location.hash.startsWith("#p-")) history.replaceState(null, "", location.pathname + location.search); }
+  function closeModal() { hide($("#modal")); M.p = null; if (location.hash.startsWith("#p-")) history.replaceState(null, "", location.pathname + location.search + (koleksi ? "#k-" + slug(koleksi) : "")); }
   $("#modal").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
   $("#grid").addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) openProduct(c.dataset.open); });
+
+  /* ---------- Bagikan link ---------- */
+  const linkKe = hash => location.origin + location.pathname + hash;
+  async function bagikan(judul, url, box, btn) {
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title: judul, text: judul, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const buka = box.hidden;
+    box.hidden = !buka; btn.setAttribute("aria-expanded", buka);
+    if (!buka) return;
+    const t = encodeURIComponent(judul), u = encodeURIComponent(url);
+    box.innerHTML = `<span class="lbl">Bagikan ke</span>
+      <a href="https://wa.me/?text=${encodeURIComponent(judul + "\n" + url)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?text=${t}&url=${u}" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a>
+      <button type="button" data-salin>Salin link</button>
+      <input class="share-url" value="${esc(url)}" readonly aria-label="Link">`;
+    box.querySelector("[data-salin]").onclick = async () => {
+      const inp = box.querySelector("input");
+      try { await navigator.clipboard.writeText(url); } catch (e) { inp.select(); document.execCommand("copy"); }
+      toast("Link disalin");
+    };
+  }
+  $("#mShare").addEventListener("click", () => bagikan(`${M.p.nama} — tihify`, linkKe("#p-" + M.p.id), $("#mShareBox"), $("#mShare")));
+  $("#kolHead").addEventListener("click", e => {
+    const b = e.target.closest("[data-share]"); if (!b || !koleksi) return;
+    bagikan(`${koleksi} — tihify`, linkKe("#k-" + slug(koleksi)), $("#kolShare"), b);
+  });
+  const kolDariHash = () => Object.keys(KOLEKSI).find(k => location.hash === "#k-" + slug(k));
 
   /* ---------- Keranjang ---------- */
   const KEY = "tihify-cart-v1";
@@ -425,5 +460,7 @@
 
   /* ---------- Link langsung ke produk: /#p-<id> ---------- */
   if (location.hash.startsWith("#p-")) openProduct(location.hash.slice(3));
+  if (kolDariHash()) pickKoleksi(kolDariHash(), true);
+  addEventListener("hashchange", () => { const k = kolDariHash(); if (k && k !== koleksi) pickKoleksi(k, true); });
   addEventListener("hashchange", () => { if (location.hash.startsWith("#p-") && byId[location.hash.slice(3)] && M.p?.id !== location.hash.slice(3)) openProduct(location.hash.slice(3)); });
 })();
