@@ -69,7 +69,21 @@
       "sub": "Merch aespa dengan pilihan warna dan ukuran lengkap.",
       "warna": "aksen3",
       "foto": [],
-      "tombol": ""
+      "tombol": "",
+      "banner": "/img/slide/aespa.webp",
+      "fokus": "50% 35%"
+    },
+    {
+      "tampil": true,
+      "label": "TOUR MERCH",
+      "artis": "Man With A Mission",
+      "judul": "Wolves on Parade",
+      "sub": "Desain Wolves on Parade Tour 2023.",
+      "warna": "aksen2",
+      "foto": [],
+      "tombol": "",
+      "banner": "/img/slide/man-with-a-mission.webp",
+      "fokus": "50% 40%"
     },
     {
       "tampil": false,
