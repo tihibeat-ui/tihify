@@ -139,7 +139,14 @@ h1,h2,h3{font-family:var(--d);font-weight:var(--hw);margin:0;line-height:var(--l
 .slide:not(.on) .pics .ph{transform:scale(.8) rotate(0deg)}
 .slide.banner{display:block;padding:0;background:#111;aspect-ratio:16/9}
 .slide.banner .bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+[hidden]{display:none!important}
 .slide .bn-txt{display:none}
+.slide.banner .bn{object-position:var(--fokus,50% 55%)}
+.slide.banner.ada-teks::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 55%,transparent),linear-gradient(0deg,rgba(0,0,0,.55),transparent 40%)}
+.slide.banner.ada-teks .bn-txt{display:flex;flex-direction:column;gap:8px;position:absolute;left:48px;bottom:96px;z-index:2;max-width:min(520px,50%);color:#f5f2ea}
+.slide.banner.ada-teks .bn-txt .artist{font-size:16px;opacity:.85}
+.slide.banner.ada-teks .bn-txt b{font-family:var(--d);font-weight:var(--hw);font-size:clamp(32px,4.4vw,64px);line-height:1;text-transform:var(--tt,none)}
+.slide.banner.ada-teks .bn-txt p{margin:0;opacity:.9}
 .kol-head{position:relative;overflow:hidden;margin:0 0 20px;min-height:240px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px;color:#f5f2ea;background:#111 var(--bn) center 35%/cover no-repeat;border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
 .kol-head::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.8))}
 .kol-head>*{position:relative}
@@ -382,6 +389,8 @@ details[open] .ans{grid-template-rows:1fr}
   .slide.banner>*{position:relative}
   .kol-head{min-height:200px;padding:18px;background-position:30% 30%}
   .kol-head::before{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85))}
+  .slide.banner.ada-teks::after{display:none}
+  .slide.banner.ada-teks .bn-txt{position:relative;left:auto;bottom:auto;max-width:none}
   .slide.banner .bn{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;flex:none}
   .slide .bn-txt{display:flex;flex-direction:column;gap:8px;padding:20px 20px 0}
   .slide .bn-txt .artist{font-size:14px;opacity:.75}

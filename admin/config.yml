@@ -154,6 +154,8 @@ collections:
                   - { label: "Aksen 3 (Bold Pop: hijau mint)", value: aksen3 }
                   - { label: "Aksen 4 (Bold Pop: oranye)", value: aksen4 }
               - { name: banner, label: "Poster / banner (opsional)", widget: image, required: false, hint: "Isi untuk slide berupa satu gambar penuh (mis. poster konser, ukuran 16:9). Jika diisi, keterangan, tombol, warna dan foto di bawah tidak dipakai; label tampil sebagai stiker di pojok." }
+              - { name: teks_di_poster, label: "Poster sudah berisi tulisan", widget: boolean, default: false, required: false, hint: "Centang bila poster sudah memuat judul/tanggal (mis. poster konser), agar judul slide tidak ditampilkan di atas poster pada layar lebar." }
+              - { name: fokus, label: "Titik fokus poster", widget: string, required: false, hint: "Bagian poster yang dijaga saat dipotong, format 'X% Y%'. Contoh: '50% 30%' = tengah, agak atas (wajah). Kosong = tengah." }
               - name: foto
                 label: Foto slide (maks. 3)
                 label_singular: foto

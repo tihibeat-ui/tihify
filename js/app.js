@@ -92,7 +92,7 @@
   const slides = D.slides.filter(s => s.tampil !== false && s.judul).map(s => ({ ...s, a: artisOf(s.artis) }));
   let cur = 0;
   $("#slides").innerHTML = slides.map((s, i) => {
-    if (s.banner) return `<article class="slide banner${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}')" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+    if (s.banner) return `<article class="slide banner${s.teks_di_poster ? "" : " ada-teks"}${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}');--fokus:${/^[\d.]+% [\d.]+%$/.test(s.fokus || "") ? s.fokus : "50% 50%"}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <img class="bn" src="${esc(src(s.banner))}" alt="${esc([s.artis, s.judul, s.sub].filter(Boolean).join(" — "))}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>
       ${KOLEKSI[s.koleksi] ? `<button type="button" class="bn-prod" data-koleksi="${esc(s.koleksi)}" aria-label="Lihat koleksi ${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${KOLEKSI[s.koleksi].list.filter(p => p.foto[0]).slice(0, 2).map(p => `<span class="ph"><img src="${esc(p.foto[0])}" alt="" width="300" height="300" ${i ? 'loading="lazy"' : ""}></span>`).join("")}</button>` : ""}
       ${s.label ? `<span class="bn-tag">${esc(s.label)}</span>` : ""}

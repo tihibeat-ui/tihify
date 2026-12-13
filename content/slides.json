@@ -10,27 +10,8 @@
       "foto": [],
       "tombol": "Ikut pre-order",
       "banner": "/img/produk/larc-35th-jakarta-2027.webp",
-      "koleksi": "L'Arc~en~Ciel 35th L'Anniversary"
-    },
-    {
-      "tampil": false,
-      "label": "LEGEND",
-      "artis": "L'Arc~en~Ciel",
-      "judul": "Over The L'Arc~en~Ciel",
-      "sub": "Desain dari film dokumenter 2015.",
-      "warna": "aksen1",
-      "foto": [],
-      "tombol": ""
-    },
-    {
-      "tampil": true,
-      "label": "NEW DROP",
-      "artis": "YOASOBI",
-      "judul": "Cover Art Series",
-      "sub": "Gunjou, Haruka, Halzion, The Book, dan desain cover art lainnya.",
-      "warna": "aksen2",
-      "foto": [],
-      "tombol": ""
+      "koleksi": "L'Arc~en~Ciel 35th L'Anniversary",
+      "teks_di_poster": true
     },
     {
       "tampil": true,
@@ -40,7 +21,45 @@
       "sub": "Desain Asia Tour 2023 dan cover art Luxury Disease.",
       "warna": "aksen4",
       "foto": [],
-      "tombol": ""
+      "tombol": "",
+      "banner": "/img/slide/one-ok-rock.webp",
+      "fokus": "50% 40%"
+    },
+    {
+      "tampil": true,
+      "warna": "aksen1",
+      "foto": [],
+      "tombol": "",
+      "label": "NEW DROP",
+      "artis": "Asian Kung-Fu Generation",
+      "judul": "Asian Kung-Fu Generation",
+      "sub": "Cover art Landmark, Feedback File 2, Dororo, dan lainnya.",
+      "banner": "/img/slide/asian-kung-fu-generation.webp",
+      "fokus": "50% 35%"
+    },
+    {
+      "tampil": true,
+      "warna": "aksen1",
+      "foto": [],
+      "tombol": "",
+      "label": "LIVE TOUR",
+      "artis": "the GazettE",
+      "judul": "the GazettE",
+      "sub": "Desain Live Tour 18 The NINTH dan NINTH Symbol.",
+      "banner": "/img/slide/the-gazette.webp",
+      "fokus": "50% 30%"
+    },
+    {
+      "tampil": true,
+      "label": "NEW DROP",
+      "artis": "YOASOBI",
+      "judul": "Cover Art Series",
+      "sub": "Gunjou, Haruka, Halzion, The Book, dan desain cover art lainnya.",
+      "warna": "aksen2",
+      "foto": [],
+      "tombol": "",
+      "banner": "/img/slide/yoasobi.webp",
+      "fokus": "50% 50%"
     },
     {
       "tampil": true,
@@ -49,6 +68,16 @@
       "judul": "My World & Spicy",
       "sub": "Merch aespa dengan pilihan warna dan ukuran lengkap.",
       "warna": "aksen3",
+      "foto": [],
+      "tombol": ""
+    },
+    {
+      "tampil": false,
+      "label": "LEGEND",
+      "artis": "L'Arc~en~Ciel",
+      "judul": "Over The L'Arc~en~Ciel",
+      "sub": "Desain dari film dokumenter 2015.",
+      "warna": "aksen1",
       "foto": [],
       "tombol": ""
     }
