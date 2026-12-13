@@ -150,6 +150,7 @@ collections:
                   - { label: "Aksen 2 (Bold Pop: biru)", value: aksen2 }
                   - { label: "Aksen 3 (Bold Pop: hijau mint)", value: aksen3 }
                   - { label: "Aksen 4 (Bold Pop: oranye)", value: aksen4 }
+              - { name: banner, label: "Poster / banner (opsional)", widget: image, required: false, hint: "Isi untuk slide berupa satu gambar penuh (mis. poster konser, ukuran 16:9). Jika diisi, keterangan, tombol, warna dan foto di bawah tidak dipakai; label tampil sebagai stiker di pojok." }
               - name: foto
                 label: Foto slide (maks. 3)
                 label_singular: foto

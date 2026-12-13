@@ -137,6 +137,12 @@ h1,h2,h3{font-family:var(--d);font-weight:var(--hw);margin:0;line-height:var(--l
 .pics .ph:only-child{left:12%;top:8%;width:76%}
 .slide.on .pics .ph{transform:var(--t)}
 .slide:not(.on) .pics .ph{transform:scale(.8) rotate(0deg)}
+.slide.banner{display:block;padding:0;background:#111;aspect-ratio:16/9}
+.slide.banner .bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.slide .bn-txt{display:none}
+.slider.on-banner .dots button{border-color:#fff;background:transparent}
+.slider.on-banner .dots button[aria-selected="true"]{background:#fff}
+.slide .bn-tag{position:absolute;right:16px;top:16px;z-index:5;font-family:var(--d);font-weight:var(--hw);font-size:16px;background:var(--hot);color:var(--on-hot);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:8px 12px;box-shadow:var(--sh-sm);--r0:4deg;animation:wob 3.4s ease-in-out infinite}
 .slide .po-stamp{position:absolute;right:-6px;bottom:6%;z-index:5;font-family:var(--d);font-weight:var(--hw);font-size:18px;background:var(--hot);color:var(--on-hot);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);--r0:6deg;animation:wob 3.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(var(--r0))}50%{transform:rotate(calc(var(--r0) * -.5)) scale(1.06)}}
 .s-ctrl{position:absolute;left:48px;bottom:22px;display:flex;align-items:center;gap:12px;z-index:6}
@@ -346,6 +352,15 @@ details[open] .ans{grid-template-rows:1fr}
   .pics{max-width:210px;order:-1}
   .slide p{margin:10px 0 18px}.slide .artist{margin:12px 0 4px}
   .slide h1,.slide h2{font-size:clamp(28px,min(8.2vw,10.5cqi),56px);overflow-wrap:anywhere}
+  .slide.banner{display:flex;flex-direction:column;aspect-ratio:auto;padding:0 0 84px;color:#f5f2ea}
+  .slide.banner .bn{position:static;width:100%;height:auto;aspect-ratio:16/9;flex:none}
+  .slide .bn-txt{display:flex;flex-direction:column;gap:8px;padding:20px 20px 0}
+  .slide .bn-txt .artist{font-size:14px;opacity:.75}
+  .slide .bn-txt b{font-family:var(--d);font-weight:var(--hw);font-size:clamp(24px,7vw,40px);line-height:1.05;overflow-wrap:anywhere}
+  .slide .bn-txt p{margin:0;opacity:.85}
+  .slide .bn-tag{font-size:12px;padding:6px 9px;right:10px;top:10px}
+  .slide.banner .bn-tag{position:static;align-self:flex-start;margin:18px 20px 0}
+  .slide.banner .bn-txt{padding-top:14px}
   .slide .po-stamp{font-size:13px;padding:6px 10px;right:-30px;bottom:12%}
   .s-ctrl{left:20px}
   .artists{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

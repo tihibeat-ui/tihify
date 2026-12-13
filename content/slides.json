@@ -2,17 +2,14 @@
   "slides": [
     {
       "tampil": true,
-      "label": "PRE-ORDER",
+      "label": "MERCH SEGERA HADIR",
       "artis": "L'Arc~en~Ciel",
-      "judul": "35th Anniversary",
-      "sub": "Rayakan 35 tahun L'Arc~en~Ciel (1991–2026). Kaos edisi pelangi, hitam & putih, sistem pre-order.",
+      "judul": "35th L'Anniversary Tour -BEYOND- in Jakarta",
+      "sub": "27 Maret 2027, Stadion Madya Gelora Bung Karno",
       "warna": "aksen1",
-      "foto": [
-        "/img/produk/larc-35th-1.webp",
-        "/img/produk/larc-35th-3.webp",
-        "/img/produk/larc-35th-4.webp"
-      ],
-      "tombol": "Ikut pre-order"
+      "foto": [],
+      "tombol": "",
+      "banner": "/img/produk/larc-35th-jakarta-2027.webp"
     },
     {
       "tampil": true,
