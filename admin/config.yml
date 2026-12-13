@@ -67,6 +67,7 @@ collections:
                 display_fields: ["jenis.*.nama"]
               - { name: tampil, label: "Tampilkan di website", widget: boolean, default: true }
               - { name: baru, label: "Tandai BARU", widget: boolean, default: false, required: false }
+              - { name: stok, label: "Stok", widget: number, value_type: int, min: 0, required: false, hint: "Jumlah barang tersedia (semua varian). Kosongkan bila tidak ingin ditampilkan. 0 = tampil HABIS. Stok tidak berkurang otomatis: kurangi sendiri setelah pesanan WhatsApp masuk." }
               - { name: preorder, label: "Keterangan pre-order", widget: string, required: false, hint: "Isi bila produk PRE-ORDER, mis. 'PO ditutup 31 Jan 2027 · dikirim Maret 2027'. Kosongkan bila ready stock." }
               - name: foto
                 label: Foto

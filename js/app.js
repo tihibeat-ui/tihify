@@ -31,6 +31,7 @@
   /* ---------- Normalisasi produk ---------- */
   const PRODUK = D.produk.filter(p => p && p.tampil !== false && p.id && p.nama && (p.varian || []).length)
     .map(p => ({ jenis: "Lainnya", preorder: "", deskripsi: "", tokopedia: "", harga_coret: 0, artis: "Lainnya", ...p,
+      stok: p.stok === "" || p.stok == null || isNaN(p.stok) ? null : Math.max(0, Math.floor(Number(p.stok))),
       foto: (p.foto || []).map(src).filter(Boolean),
       varian: p.varian.filter(v => v && v.pilihan != null).map(v => [String(v.pilihan), Number(v.harga) || 0]) }));
   const byId = Object.fromEntries(PRODUK.map(p => [p.id, p]));
@@ -181,14 +182,14 @@
       <div class="thumb" style="--bgc:${BG[n % BG.length]}">
         ${p.foto[0] ? `<img src="${esc(p.foto[0])}" alt="" loading="lazy" width="400" height="400">` : ""}
         <span class="tag">${esc(p.jenis)}</span>
-        ${p.preorder ? `<span class="po-badge">PRE-ORDER</span>` : p.baru ? `<span class="po-badge">BARU</span>` : ""}
+        ${p.stok === 0 ? `<span class="po-badge habis">HABIS</span>` : p.preorder ? `<span class="po-badge">PRE-ORDER</span>` : p.baru ? `<span class="po-badge">BARU</span>` : ""}
         ${p.foto.length > 1 ? `<span class="more">${p.foto.length} foto</span>` : ""}
       </div>
       <h3>${esc(p.nama)}</h3>
       <span class="artist">${esc(p.artis)}</span>
       <div class="row">
         <div class="price">${coret}${rp(lo)}</div>
-        <span class="buy">${p.preorder ? "+ PO" : "+ Pilih"}</span>
+        <span class="buy">${p.stok === 0 ? "Habis" : p.preorder ? "+ PO" : "+ Pilih"}</span>
       </div>
     </button>`;
   }
@@ -258,7 +259,13 @@
     const v = findVar(p, M.sel);
     $("#mPrice").textContent = v ? rp(v[1] * M.qty) : "Pilih varian";
     $("#mQty").textContent = M.qty;
-    $("#mAdd").disabled = !v;
+    const sisa = sisaStok(p);
+    $("#mStok").hidden = p.stok == null;
+    $("#mStok").textContent = p.stok === 0 ? "Stok habis" : `Stok tersedia: ${p.stok}` + (sisa < p.stok ? ` (${p.stok - sisa} sudah di keranjang)` : "");
+    $("#mStok").classList.toggle("habis", p.stok != null && sisa <= 0);
+    $("#mAdd").disabled = !v || sisa <= 0;
+    if (sisa <= 0) $("#mAdd").textContent = p.stok === 0 ? "Stok habis" : "Stok sudah di keranjang semua";
+    else $("#mAdd").textContent = p.preorder ? "+ Ikut Pre-order" : "+ Masukkan Keranjang";
   }
   $("#mOpts").addEventListener("click", e => {
     const b = e.target.closest("button[data-dim]"); if (!b || b.disabled) return;
@@ -270,16 +277,21 @@
     drawModal();
   });
   $("#mThumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setImg(+b.dataset.img); });
-  $("#mInc").addEventListener("click", () => { M.qty = Math.min(99, M.qty + 1); drawModal(); });
+  function sisaStok(p) {
+    if (p.stok == null) return Infinity;
+    return p.stok - Object.keys(cart).filter(k => k.split("|")[0] === p.id).reduce((n, k) => n + cart[k], 0);
+  }
+  $("#mInc").addEventListener("click", () => { M.qty = Math.max(1, Math.min(99, sisaStok(M.p), M.qty + 1)); drawModal(); });
   $("#mDec").addEventListener("click", () => { M.qty = Math.max(1, M.qty - 1); drawModal(); });
   $("#mAdd").addEventListener("click", () => {
     const v = findVar(M.p, M.sel); if (!v) return;
+    const qty = Math.min(M.qty, sisaStok(M.p)); if (qty <= 0) return;
     const key = M.p.id + "|" + v[0];
-    cart[key] = (cart[key] || 0) + M.qty; save(); drawCart(); bump();
+    cart[key] = (cart[key] || 0) + qty; save(); drawCart(); bump();
     toast(`${M.p.nama} (${v[0]}) masuk keranjang`);
     closeModal();
   });
-  function closeModal() { hide($("#modal")); if (location.hash.startsWith("#p-")) history.replaceState(null, "", location.pathname + location.search); }
+  function closeModal() { hide($("#modal")); M.p = null; if (location.hash.startsWith("#p-")) history.replaceState(null, "", location.pathname + location.search); }
   $("#modal").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
   $("#grid").addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) openProduct(c.dataset.open); });
 
@@ -316,7 +328,7 @@
   }
   $("#items").addEventListener("click", e => {
     const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
-    if (inc) cart[inc.dataset.inc]++;
+    if (inc) { if (sisaStok(byId[inc.dataset.inc.split("|")[0]]) > 0) cart[inc.dataset.inc]++; else toast("Stok tidak mencukupi"); }
     if (dec && --cart[dec.dataset.dec] <= 0) delete cart[dec.dataset.dec];
     if (inc || dec) { save(); drawCart(); }
   });

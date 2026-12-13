@@ -144,6 +144,8 @@ h1,h2,h3{font-family:var(--d);font-weight:var(--hw);margin:0;line-height:var(--l
 .slider.on-banner .dots button{border-color:#fff;background:transparent}
 .slider.on-banner .dots button[aria-selected="true"]{background:#fff}
 .slide .bn-tag{position:absolute;right:16px;top:16px;z-index:5;font-family:var(--d);font-weight:var(--hw);font-size:16px;background:var(--hot);color:var(--on-hot);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:8px 12px;box-shadow:var(--sh-sm);--r0:4deg;animation:wob 3.4s ease-in-out infinite}
+.m-stok{margin:-4px 0 0;font-weight:600;color:var(--muted)}.m-stok.habis{color:var(--hot)}
+.po-badge.habis{background:var(--solid);color:var(--on-solid)}
 .slide .po-stamp{position:absolute;right:-6px;bottom:6%;z-index:5;font-family:var(--d);font-weight:var(--hw);font-size:18px;background:var(--hot);color:var(--on-hot);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);--r0:6deg;animation:wob 3.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(var(--r0))}50%{transform:rotate(calc(var(--r0) * -.5)) scale(1.06)}}
 .s-ctrl{position:absolute;left:48px;bottom:22px;display:flex;align-items:center;gap:12px;z-index:6}
