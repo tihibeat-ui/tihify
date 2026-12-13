@@ -2,7 +2,7 @@
   "artis": [
     {
       "nama": "YOASOBI",
-      "foto": "",
+      "foto": "/img/artis/yoasobi.webp",
       "keterangan": ""
     },
     {
@@ -12,12 +12,12 @@
     },
     {
       "nama": "aespa",
-      "foto": "",
+      "foto": "/img/artis/aespa.webp",
       "keterangan": ""
     },
     {
       "nama": "One Ok Rock",
-      "foto": "",
+      "foto": "/img/artis/one-ok-rock.webp",
       "keterangan": ""
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "nama": "Bring Me The Horizon",
-      "foto": "",
+      "foto": "/img/artis/bring-me-the-horizon.webp",
       "keterangan": ""
     },
     {
@@ -57,17 +57,17 @@
     },
     {
       "nama": "L'Arc~en~Ciel",
-      "foto": "",
+      "foto": "/img/artis/larc-en-ciel.webp",
       "keterangan": ""
     },
     {
       "nama": "Man With A Mission",
-      "foto": "",
+      "foto": "/img/artis/man-with-a-mission.webp",
       "keterangan": ""
     },
     {
       "nama": "NewJeans",
-      "foto": "",
+      "foto": "/img/artis/newjeans.webp",
       "keterangan": ""
     }
   ]
