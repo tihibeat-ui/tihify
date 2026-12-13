@@ -67,6 +67,7 @@ collections:
                 display_fields: ["jenis.*.nama"]
               - { name: tampil, label: "Tampilkan di website", widget: boolean, default: true }
               - { name: baru, label: "Tandai BARU", widget: boolean, default: false, required: false }
+              - { name: koleksi, label: "Koleksi khusus", widget: string, required: false, hint: "Opsional. Produk dengan nama koleksi yang sama dikelompokkan, mis. \"L'Arc~en~Ciel 35th L'Anniversary\". Isi nama yang sama di slide agar tombolnya membuka koleksi ini." }
               - { name: stok, label: "Stok", widget: number, value_type: int, min: 0, required: false, hint: "Jumlah barang tersedia (semua varian). Kosongkan bila tidak ingin ditampilkan. 0 = tampil HABIS. Stok tidak berkurang otomatis: kurangi sendiri setelah pesanan WhatsApp masuk." }
               - { name: preorder, label: "Keterangan pre-order", widget: string, required: false, hint: "Isi bila produk PRE-ORDER, mis. 'PO ditutup 31 Jan 2027 · dikirim Maret 2027'. Kosongkan bila ready stock." }
               - name: foto
@@ -141,6 +142,7 @@ collections:
                 hint: "Tombol slide membuka katalog artis ini."
               - { name: judul, label: "Judul besar", widget: string }
               - { name: sub, label: "Keterangan", widget: text, required: false }
+              - { name: koleksi, label: "Koleksi (opsional)", widget: string, required: false, hint: "Tulis nama koleksi persis seperti di produk. Tombol slide lalu membuka koleksi itu saja, dengan poster/foto slide sebagai latar." }
               - { name: tombol, label: "Teks tombol", widget: string, required: false, hint: "Kosong = 'Lihat merch <artis>'." }
               - name: warna
                 label: Warna latar

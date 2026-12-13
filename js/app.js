@@ -35,6 +35,10 @@
       foto: (p.foto || []).map(src).filter(Boolean),
       varian: p.varian.filter(v => v && v.pilihan != null).map(v => [String(v.pilihan), Number(v.harga) || 0]) }));
   const byId = Object.fromEntries(PRODUK.map(p => [p.id, p]));
+  /* Koleksi: produk dengan kolom "koleksi" yang sama; poster & keterangan diambil dari slide yang memakai koleksi itu */
+  const KOLEKSI = {};
+  PRODUK.forEach(p => { if (p.koleksi) (KOLEKSI[p.koleksi] ||= { nama: p.koleksi, list: [] }).list.push(p); });
+  D.slides.forEach(s => { const k = KOLEKSI[s.koleksi]; if (k && !k.poster) Object.assign(k, { poster: src(s.banner || (s.foto || [])[0] || ""), sub: s.sub || "" }); });
   const minMax = p => { const h = p.varian.map(v => v[1]); return [Math.min(...h), Math.max(...h)]; };
 
   /* Artis: urutan mengikuti content/artis.json; artis tanpa produk tampil disembunyikan */
@@ -85,11 +89,12 @@
   const slides = D.slides.filter(s => s.tampil !== false && s.judul).map(s => ({ ...s, a: artisOf(s.artis) }));
   let cur = 0;
   $("#slides").innerHTML = slides.map((s, i) => {
-    if (s.banner) return `<article class="slide banner${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
+    if (s.banner) return `<article class="slide banner${i === 0 ? " on" : ""}" style="--bn:url('${esc(new URL(src(s.banner), location.href).href)}')" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${slides.length}" ${i ? 'aria-hidden="true"' : ""}>
       <img class="bn" src="${esc(src(s.banner))}" alt="${esc([s.artis, s.judul, s.sub].filter(Boolean).join(" — "))}" width="1600" height="900" ${i ? 'loading="lazy"' : ""}>
       ${s.label ? `<span class="bn-tag">${esc(s.label)}</span>` : ""}
       <div class="bn-txt" aria-hidden="true"><span class="artist">${esc(s.artis || "")}</span><b>${esc(s.judul)}</b>${s.sub ? `<p>${esc(s.sub)}</p>` : ""}</div>
-      ${s.a ? `<button class="btn bn-btn" type="button" data-artis="${esc(s.artis)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat merch ${s.artis}`)} <span aria-hidden="true">→</span></button>` : ""}</article>`;
+      ${KOLEKSI[s.koleksi] ? `<button class="btn bn-btn" type="button" data-koleksi="${esc(s.koleksi)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat koleksi`)} <span aria-hidden="true">→</span></button>`
+        : s.a ? `<button class="btn bn-btn" type="button" data-artis="${esc(s.artis)}" ${i ? 'tabindex="-1"' : ""}>${esc(s.tombol || `Lihat merch ${s.artis}`)} <span aria-hidden="true">→</span></button>` : ""}</article>`;
     const fotoSlide = (s.foto || []).map(src).filter(Boolean);
     const pics = (fotoSlide.length ? fotoSlide : (s.a ? s.a.list.map(p => p.foto[0]).filter(Boolean) : [])).slice(0, 3);
     const warna = /^aksen[1-4]$/.test(s.warna) ? s.warna : "aksen1";
@@ -100,7 +105,7 @@
         <span class="artist">${esc(s.artis || "")}</span>
         ${i === 0 ? `<h1>${esc(s.judul)}</h1>` : `<h2>${esc(s.judul)}</h2>`}
         <p>${esc(s.sub || "")}</p>
-        <button class="btn" type="button" data-artis="${esc(s.a ? s.artis : "Semua")}" ${i ? 'tabindex="-1"' : ""}>${esc(tombol)} <span aria-hidden="true">→</span></button>
+        <button class="btn" type="button" ${KOLEKSI[s.koleksi] ? `data-koleksi="${esc(s.koleksi)}"` : `data-artis="${esc(s.a ? s.artis : "Semua")}"`} ${i ? 'tabindex="-1"' : ""}>${esc(tombol)} <span aria-hidden="true">→</span></button>
       </div>
       <div class="pics">${pics.map(f => `<div class="ph"><img src="${esc(f)}" alt="" width="400" height="400" ${i ? 'loading="lazy"' : ""}></div>`).join("")}
         ${/pre/i.test(s.label || "") ? `<span class="po-stamp">PO DIBUKA!</span>` : ""}</div>
@@ -134,7 +139,10 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
   });
   $("#slider").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
-  $("#slides").addEventListener("click", e => { const b = e.target.closest("[data-artis]"); if (b) pickArtis(b.dataset.artis, true); });
+  $("#slides").addEventListener("click", e => {
+    const k = e.target.closest("[data-koleksi]"); if (k) return pickKoleksi(k.dataset.koleksi, true);
+    const b = e.target.closest("[data-artis]"); if (b) pickArtis(b.dataset.artis, true);
+  });
   go(0);
 
   /* ---------- Pita berjalan & kartu artis ---------- */
@@ -148,16 +156,23 @@
   $("#yr").textContent = new Date().getFullYear();
 
   /* ---------- Filter: artis, jenis, pre-order, pencarian ---------- */
-  let artis = "Semua", jenis = "Semua", hanyaPO = false, q = "";
+  let artis = "Semua", jenis = "Semua", hanyaPO = false, q = "", koleksi = "";
   const JENIS = [...new Set(PRODUK.map(p => p.jenis))];
   const adaPO = PRODUK.some(p => p.preorder);
   $("#chips").innerHTML = ["Semua", ...ARTIS.map(a => a.nama)].map(n =>
     `<button type="button" data-a="${esc(n)}" aria-pressed="${n === "Semua"}">${esc(n)}<small>${n === "Semua" ? PRODUK.length : artisOf(n).list.length}</small></button>`).join("");
-  $("#chips2").innerHTML = (JENIS.length > 1 ? ["Semua", ...JENIS].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "Semua"}">${t === "Semua" ? "Semua jenis" : esc(t)}</button>`).join("") : "") +
+  $("#chips2").innerHTML = Object.keys(KOLEKSI).map(k => `<button type="button" class="kol" data-kol="${esc(k)}" aria-pressed="false">★ ${esc(k)}</button>`).join("") + (JENIS.length > 1 ? ["Semua", ...JENIS].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "Semua"}">${t === "Semua" ? "Semua jenis" : esc(t)}</button>`).join("") : "") +
     (adaPO ? `<button type="button" class="po" data-po aria-pressed="false">Pre-order saja</button>` : "");
   $("#chips2").hidden = !$("#chips2").children.length;
+  function pickKoleksi(k, scroll) {
+    koleksi = KOLEKSI[k] ? k : ""; artis = "Semua";
+    $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === "Semua"));
+    render();
+    if (scroll) $("#produk").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
+  $("#kolHead").addEventListener("click", e => { if (e.target.closest("[data-tutup]")) pickKoleksi(""); });
   function pickArtis(n, scroll) {
-    artis = artisOf(n) ? n : "Semua";
+    artis = artisOf(n) ? n : "Semua"; koleksi = "";
     $("#chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === artis));
     const chip = $("#chips").querySelector(`[data-a="${CSS.escape(artis)}"]`);
     if (chip) chip.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
@@ -167,6 +182,7 @@
   $("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pickArtis(b.dataset.a); });
   $("#chips2").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
+    if ("kol" in b.dataset) return pickKoleksi(koleksi === b.dataset.kol ? "" : b.dataset.kol);
     if ("po" in b.dataset) { hanyaPO = !hanyaPO; b.setAttribute("aria-pressed", hanyaPO); }
     else { jenis = b.dataset.t; $("#chips2").querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
     render();
@@ -194,9 +210,17 @@
     </button>`;
   }
   function render() {
-    const list = PRODUK.filter(p => (artis === "Semua" || p.artis === artis) && (jenis === "Semua" || p.jenis === jenis) && (!hanyaPO || p.preorder) &&
+    const list = PRODUK.filter(p => (!koleksi || p.koleksi === koleksi) && (artis === "Semua" || p.artis === artis) && (jenis === "Semua" || p.jenis === jenis) && (!hanyaPO || p.preorder) &&
       (!q || (p.nama + " " + p.artis + " " + p.jenis).toLowerCase().includes(q)));
-    $("#catTitle").textContent = artis === "Semua" ? katalogJudul : artis;
+    $("#catTitle").textContent = koleksi ? KOLEKSI[koleksi].list[0].artis : (artis === "Semua" ? katalogJudul : artis);
+    $("#chips2").querySelectorAll("[data-kol]").forEach(x => x.setAttribute("aria-pressed", x.dataset.kol === koleksi));
+    const K = KOLEKSI[koleksi], kh = $("#kolHead");
+    kh.hidden = !K;
+    if (K) {
+      kh.style.setProperty("--bn", K.poster ? `url("${new URL(K.poster, location.href).href}")` : "none");
+      kh.innerHTML = `<div class="kh-in"><span class="kh-lbl">Koleksi khusus</span><b>${esc(K.nama)}</b>${K.sub ? `<p>${esc(K.sub)}</p>` : ""}<small>${K.list.length} produk</small></div>
+        <button type="button" class="kh-x" data-tutup>× Lihat semua merch</button>`;
+    }
     $("#grid").innerHTML = list.length ? list.map(card).join("") :
       `<div class="empty box">Belum ada merch yang cocok. Coba artis lain, atau chat admin untuk request.</div>`;
     $("#result").textContent = `${list.length} produk` + (jenis !== "Semua" ? ` · ${jenis}` : "") + (hanyaPO ? " · pre-order" : "") + (q ? ` · "${q}"` : "");
