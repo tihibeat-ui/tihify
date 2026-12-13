@@ -342,11 +342,12 @@
       <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
       <a href="https://twitter.com/intent/tweet?text=${t}&url=${u}" target="_blank" rel="noopener">X</a>
       <a href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a>
-      <button type="button" data-salin>Salin link</button>
-      <input class="share-url" value="${esc(url)}" readonly aria-label="Link">`;
+      <button type="button" data-salin>Salin link</button>`;
     box.querySelector("[data-salin]").onclick = async () => {
-      const inp = box.querySelector("input");
-      try { await navigator.clipboard.writeText(url); } catch (e) { inp.select(); document.execCommand("copy"); }
+      try { await navigator.clipboard.writeText(url); } catch (e) {
+        const ta = document.createElement("textarea"); ta.value = url; ta.className = "sr"; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); ta.remove();
+      }
       toast("Link disalin");
     };
   }

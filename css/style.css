@@ -323,7 +323,6 @@ details[open] .ans{grid-template-rows:1fr}
 .share-box[hidden]{display:none}
 .share-box .lbl{width:100%;font-weight:700;font-size:13px}
 .share-box a,.share-box button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:var(--bw) solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--fg);text-decoration:none;cursor:pointer}
-.share-box .share-url{flex:1 1 100%;min-width:0;font:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--muted)}
 .kh-act{display:flex;flex-wrap:wrap;gap:8px}
 .kol-head .share-box{flex:1 1 100%}
 .m-desc{white-space:pre-line;font-weight:500;margin:0;font-size:15px;border-top:var(--bw) solid var(--line);padding-top:14px}
