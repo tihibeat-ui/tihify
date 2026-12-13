@@ -55,3 +55,7 @@ Tambahkan `?tema=pastel`, `?tema=mewah`, `?tema=minimalis`, atau `?tema=bold-pop
 ## Coba di komputer
 
 `python3 -m http.server 8000` lalu buka http://localhost:8000 (isi diambil dengan `fetch`, jadi tidak bisa dibuka langsung sebagai file).
+
+## Versi file (cache)
+
+`index.html` memuat CSS/JS dengan `?v=<tanggal>`. Setiap kali `css/style.css`, `js/app.js` atau `js/tema-awal.js` diubah, ganti angka `v` agar browser pengunjung langsung memakai versi baru. Isi `content/*.json` (dari admin) selalu terbaru tanpa perlu diganti.
