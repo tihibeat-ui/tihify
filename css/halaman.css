@@ -23,3 +23,9 @@ dt{font-weight:800}dd{margin:0;overflow-wrap:anywhere}
 small,.upd{color:var(--muted);font-size:14px}
 footer{padding:0 0 32px;font-size:14px;color:var(--muted)}
 @media (max-width:480px){main{padding:22px 16px}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+table.harga{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 8px}
+.harga th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-bottom:3px solid var(--fg);padding:6px 6px 6px 0}
+.harga td{border-bottom:1px solid #ddd;padding:9px 6px 9px 0;vertical-align:top}
+.harga td small{display:block;color:var(--muted);font-size:13px}
+.harga td.rp{white-space:nowrap;font-weight:800}
+@media (max-width:480px){.harga{font-size:14px}.harga th:last-child,.harga td:last-child{font-size:12px}}

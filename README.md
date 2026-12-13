@@ -49,7 +49,8 @@ Website diedit langsung di halamannya:
 | `/.well-known/mcp/server-card.json` | MCP Server Card | statis |
 | WebMCP | Alat di browser (`navigator.modelContext`) | `js/webmcp.js` |
 | `/robots.txt` | `Content-Signal: search=yes, ai-input=yes, ai-train=no` | statis |
-| `tentang.html`, `kontak.html`, `ketentuan.html` | Tentang, Kontak, Syarat & Ketentuan | statis (`css/halaman.css`) |
+| `/about`, `/contact`, `/terms`, `/privacy` (= `tentang.html`, `kontak.html`, `ketentuan.html`) | Tentang, Kontak, Syarat & Ketentuan | statis (`css/halaman.css`) |
+| `/harga` (`/pricing`) | Daftar harga tanpa JavaScript | `api/harga.php` |
 
 Isi untuk mesin dibuat dari database lewat `api/_konten.php`, jadi ikut berubah saat produk diedit.
 

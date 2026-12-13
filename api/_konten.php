@@ -82,7 +82,9 @@ function ld_organisasi(): array {
     'name' => $s['nama_toko'] ?: 'tihify', 'url' => SITUS . '/',
     'logo' => SITUS . '/img/favicon.svg', 'image' => SITUS . '/img/og.jpg',
     'description' => 'Toko online merchandise unofficial (fan-made) band & musisi dari seluruh dunia. Ready stock & pre-order, pesan lewat WhatsApp atau Tokopedia.',
-    'email' => EMAIL_CS, 'areaServed' => 'ID', 'currenciesAccepted' => 'IDR', 'paymentAccepted' => 'Transfer bank, COD',
+    'email' => EMAIL_CS,
+    'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'ID'],
+    'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'], 'currenciesAccepted' => 'IDR', 'paymentAccepted' => 'Transfer bank, COD',
     'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer service', 'email' => EMAIL_CS, 'availableLanguage' => ['id', 'en']]],
     'sameAs' => array_values(array_filter([$s['tokopedia'] ?? '', $wa ? "https://wa.me/$wa" : ''])),
   ];
@@ -95,7 +97,7 @@ function ld_produk(array $p): array {
     '@type' => 'Product', '@id' => $p['url'] . '#product', 'name' => $p['name'], 'url' => $p['url'], 'sku' => $p['id'],
     'image' => $p['images'] ?: null, 'description' => $p['description'] !== '' ? mb_substr($p['description'], 0, 500) : null,
     'category' => $p['type'] ?: null, 'brand' => ['@type' => 'Brand', 'name' => 'tihify'],
-    'offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'IDR', 'lowPrice' => $p['price_min'], 'highPrice' => $p['price_max'],
+    'offers' => ['@type' => 'AggregateOffer', 'url' => $p['url'], 'price' => $p['price_min'], 'priceCurrency' => 'IDR', 'lowPrice' => $p['price_min'], 'highPrice' => $p['price_max'],
       'offerCount' => count($p['variants']), 'availability' => $avail, 'seller' => ['@id' => SITUS . '/#org']],
   ], fn($v) => $v !== null);
 }

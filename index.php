@@ -52,6 +52,19 @@ if ($produk) {
   }
   foreach ($ganti as $pola => $baru) $html = preg_replace($pola, str_replace(['\\', '$'], ['\\\\', '\\$'], $baru), $html, 1);
 }
+/* Katalog awal dirender di server: nama & harga terbaca tanpa JavaScript (agen & crawler).
+   app.js menggantinya dengan katalog interaktif bermarkup sama. */
+$e2 = fn($t) => htmlspecialchars((string)$t, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$bg = ['var(--a3)', 'var(--a1)', 'var(--a4)', 'var(--a2)'];
+$kartu = '';
+foreach (produk_publik() as $i => $p) {
+  $badge = $p['availability'] === 'sold_out' ? '<span class="po-badge habis">HABIS</span>' : ($p['availability'] === 'preorder' ? '<span class="po-badge">PRE-ORDER</span>' : ($p['new'] ? '<span class="po-badge">BARU</span>' : ''));
+  $img = $p['images'] ? '<img src="' . $e2(preg_replace('~^https://tihify\.id/~', '', $p['images'][0])) . '" alt="" loading="lazy" width="400" height="400">' : '';
+  $kartu .= '<a class="card" href="' . $e2('?p=' . rawurlencode($p['id'])) . '"><div class="thumb" style="--bgc:' . $bg[$i % 4] . '">' . $img
+    . '<span class="tag">' . $e2($p['type']) . '</span>' . $badge . '</div><h3>' . $e2($p['name']) . '</h3><span class="artist">' . $e2($p['artist']) . '</span>'
+    . '<div class="row"><div class="price">' . ($p['price_max'] > $p['price_min'] ? '<small>mulai</small>' : '') . $e2(rupiah($p['price_min'])) . '</div></div></a>';
+}
+$html = str_replace('<div class="grid" id="grid"></div>', '<div class="grid" id="grid">' . $kartu . '</div>', $html);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 echo $html;

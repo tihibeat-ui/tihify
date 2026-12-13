@@ -13,6 +13,12 @@ RedirectMatch 404 ^/(tools|design)/
 RewriteEngine On
 RewriteRule ^masuk/?$ masuk.html [L]
 
+# Halaman info (alamat pendek, juga dalam bahasa Inggris untuk agen)
+RewriteRule ^(about|tentang)/?$ tentang.html [L]
+RewriteRule ^(contact|kontak)/?$ kontak.html [L]
+RewriteRule ^(terms|privacy|ketentuan|legal)/?$ ketentuan.html [L]
+RewriteRule ^(harga|pricing|prices)/?$ api/harga.php [L,QSA]
+
 # Sumber untuk mesin/agen (dibuat otomatis dari database)
 RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
 RewriteRule ^llms\.txt$ api/md.php?jenis=llms [L,QSA]
