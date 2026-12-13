@@ -203,6 +203,11 @@
   });
   let qt;
   $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim().toLowerCase(); render(); }, 120); });
+  $("#cariForm")?.addEventListener("submit", e => {
+    e.preventDefault(); clearTimeout(qt); q = $("#q").value.trim().toLowerCase(); render();
+    $("#produk").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    if (e.agentInvoked && typeof e.respondWith === "function") e.respondWith(Promise.resolve($("#result").textContent));
+  });
 
   function card(p, i) {
     const [lo, hi] = minMax(p);

@@ -103,7 +103,12 @@ function ld_produk(array $p): array {
 }
 function ld_graph(?array $produk = null): array {
   $h = isi_semua()['halaman'];
-  $g = [ld_organisasi(), [
+  $org = ld_organisasi();
+  $org['hasOfferCatalog'] = ['@type' => 'OfferCatalog', 'name' => 'Daftar harga tihify', 'url' => SITUS . '/harga',
+    'itemListElement' => array_map(fn($p) => ['@type' => 'Offer', 'url' => $p['url'], 'price' => $p['price_min'], 'priceCurrency' => 'IDR',
+      'availability' => ['sold_out' => 'https://schema.org/OutOfStock', 'preorder' => 'https://schema.org/PreOrder', 'in_stock' => 'https://schema.org/InStock'][$p['availability']],
+      'itemOffered' => ['@id' => $p['url'] . '#product', 'name' => $p['name']]], produk_publik())];
+  $g = [$org, [
     '@type' => 'WebSite', '@id' => SITUS . '/#website', 'url' => SITUS . '/', 'name' => 'tihify',
     'description' => $h['seo']['deskripsi'] ?? '', 'inLanguage' => 'id-ID', 'publisher' => ['@id' => SITUS . '/#org'],
   ]];

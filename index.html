@@ -25,8 +25,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="js/tema-awal.js?v=202612131951"></script>
-<link rel="stylesheet" href="css/style.css?v=202612131951">
+<script src="js/tema-awal.js?v=202612131957"></script>
+<link rel="stylesheet" href="css/style.css?v=202612131957">
 </head>
 <body>
 <a class="skip" href="#produk">Langsung ke produk</a>
@@ -81,10 +81,12 @@
     <div class="wrap">
       <div class="head">
         <h2 class="reveal" id="catTitle">Semua Merch</h2>
-        <label class="search" for="q">
-          <span class="sr">Cari merch</span>
-          <input id="q" type="search" placeholder="Cari artis atau desain…" autocomplete="off">
-        </label>
+        <form class="search" id="cariForm" action="/harga" method="get" role="search"
+          toolname="search_products" tooldescription="Cari merch unofficial di katalog tihify berdasarkan nama artis atau desain; menampilkan produk beserta harga (IDR).">
+          <label for="q"><span class="sr">Cari merch</span></label>
+          <input id="q" name="q" type="search" placeholder="Cari artis atau desain…" autocomplete="off"
+            toolparamtitle="Kata kunci" toolparamdescription="Nama artis, judul desain, atau jenis merch, mis. 'YOASOBI' atau 'gantungan kunci'">
+        </form>
       </div>
       <div class="kol-head" id="kolHead" hidden></div>
       <div class="filters">
@@ -202,7 +204,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/webmcp.js?v=202612131951" defer></script>
-<script src="js/app.js?v=202612131951" defer></script>
+<script src="js/webmcp.js?v=202612131957" defer></script>
+<script src="js/app.js?v=202612131957" defer></script>
 </body>
 </html>

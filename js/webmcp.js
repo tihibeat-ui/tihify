@@ -2,8 +2,7 @@
    Hanya-baca + membuka produk/menyiapkan pesan; tidak ada yang dikirim tanpa pembeli. Aman bila API tidak ada. */
 (() => {
   "use strict";
-  const mc = navigator.modelContext;
-  if (!mc || (typeof mc.registerTool !== "function" && typeof mc.provideContext !== "function")) return;
+  /* navigator.modelContext bisa disuntikkan agen/ekstensi setelah halaman dimuat: daftar saat tersedia. */
 
   let dataP = null;
   const data = () => dataP ||= fetch("api/isi.php", { cache: "no-store", credentials: "same-origin" })
@@ -95,8 +94,20 @@
     },
   ];
 
-  try {
-    if (typeof mc.registerTool === "function") tools.forEach(t => { try { mc.registerTool(t); } catch (e) { console.warn("WebMCP", t.name, e); } });
-    else mc.provideContext({ tools });
-  } catch (e) { console.warn("WebMCP", e); }
+  let sudah = false;
+  function daftar() {
+    const mc = navigator.modelContext;
+    if (sudah || !mc || (typeof mc.registerTool !== "function" && typeof mc.provideContext !== "function")) return sudah;
+    sudah = true;
+    try {
+      if (typeof mc.registerTool === "function") tools.forEach(t => { try { mc.registerTool(t); } catch (e) { console.warn("WebMCP", t.name, e); } });
+      else mc.provideContext({ tools });
+    } catch (e) { console.warn("WebMCP", e); }
+    return true;
+  }
+  if (!daftar()) {
+    document.addEventListener("DOMContentLoaded", daftar, { once: true });
+    addEventListener("load", daftar, { once: true });
+    let n = 0; const t = setInterval(() => { if (daftar() || ++n > 40) clearInterval(t); }, 250);
+  }
 })();

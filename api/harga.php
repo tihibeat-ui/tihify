@@ -2,8 +2,14 @@
 /* /harga (/pricing): daftar harga semua produk yang tampil, HTML biasa tanpa JavaScript. */
 require __DIR__ . '/_konten.php';
 $e = fn($t) => htmlspecialchars((string)$t, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$cari = mb_strtolower(trim((string)($_GET['q'] ?? '')));
 $per = [];
-foreach (produk_publik() as $p) $per[$p['collection'] ?: $p['artist']][] = $p;
+foreach (produk_publik() as $p) {
+  if ($cari !== '') { $teks = mb_strtolower("{$p['name']} {$p['artist']} {$p['type']} {$p['collection']}"); $cocok = true;
+    foreach (preg_split('/\s+/', $cari) as $w) if ($w !== '' && !str_contains($teks, $w)) $cocok = false;
+    if (!$cocok) continue; }
+  $per[$p['collection'] ?: $p['artist']][] = $p;
+}
 $status = ['sold_out' => 'Habis', 'preorder' => 'Pre-order', 'in_stock' => 'Ready stock'];
 $ld = ['@context' => 'https://schema.org', '@graph' => [
   ['@type' => 'WebPage', '@id' => SITUS . '/harga', 'url' => SITUS . '/harga', 'name' => 'Daftar harga tihify', 'inLanguage' => 'id-ID', 'about' => ['@id' => SITUS . '/#org']],
@@ -30,6 +36,8 @@ header('Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; r
 <main class="wrap">
 <h1>Daftar Harga</h1>
 <p>Semua harga dalam Rupiah (IDR), belum termasuk ongkir. Harga bisa berbeda per ukuran/warna; detail tiap varian ada di halaman produk. Pesan lewat keranjang di <a href="/">tihify.id</a> (dikirim ke WhatsApp admin) atau di <a href="<?= $e(pengaturan()['tokopedia']) ?>">Tokopedia</a>.</p>
+<form class="cari" action="/harga" method="get" role="search"><label for="q">Cari</label><input id="q" name="q" type="search" value="<?= $e($cari) ?>" placeholder="Artis atau desain"><button type="submit">Cari</button></form>
+<?php if ($cari !== ''): ?><p><b><?= array_sum(array_map('count', $per)) ?> produk</b> untuk “<?= $e($cari) ?>” · <a href="/harga">tampilkan semua</a></p><?php endif; ?>
 <?php foreach ($per as $grup => $list): ?>
 <h2><?= $e($grup) ?></h2>
 <table class="harga">
