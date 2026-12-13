@@ -328,7 +328,8 @@
   $("#grid").addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) openProduct(c.dataset.open); });
 
   /* ---------- Bagikan link ---------- */
-  const linkKe = hash => location.origin + location.pathname + hash;
+  /* Link bagikan memakai ?p= / ?k= (bukan #) agar WhatsApp & medsos membuat pratinjau baru per link */
+  const linkKe = hash => location.origin + location.pathname + "?" + (hash.startsWith("#p-") ? "p=" + hash.slice(3) : "k=" + hash.slice(3));
   async function bagikan(judul, url, box, btn) {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ title: judul, text: judul, url }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -460,6 +461,13 @@
   }
 
   /* ---------- Link langsung ke produk: /#p-<id> ---------- */
+  {
+    const qs = new URLSearchParams(location.search), pp = qs.get("p"), kk = qs.get("k");
+    if (pp || kk) {
+      qs.delete("p"); qs.delete("k");
+      history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "") + (pp ? "#p-" + pp : "#k-" + kk));
+    }
+  }
   if (location.hash.startsWith("#p-")) openProduct(location.hash.slice(3));
   if (kolDariHash()) pickKoleksi(kolDariHash(), true);
   addEventListener("hashchange", () => { const k = kolDariHash(); if (k && k !== koleksi) pickKoleksi(k, true); });
