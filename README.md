@@ -1,6 +1,6 @@
 # tihify
 
-Website **tihify**: toko merch unofficial (fan-made) band & musisi J-Rock, J-Pop, K-Pop, dan global.
+Website **tihify**: toko unofficial merch (fan-made) band & musisi favorit dari seluruh dunia.
 Situs statis (HTML + CSS + JS) di GitHub Pages. Isi website diedit lewat halaman **/admin**.
 
 Alamat: https://tihify.id/ · Admin: https://tihify.id/admin/
