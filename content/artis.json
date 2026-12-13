@@ -2,12 +2,12 @@
   "artis": [
     {
       "nama": "YOASOBI",
-      "foto": "",
+      "foto": "/img/artis/yoasobi.webp",
       "keterangan": ""
     },
     {
       "nama": "Asian Kung-Fu Generation",
-      "foto": "",
+      "foto": "/img/artis/asian-kung-fu-generation.webp",
       "keterangan": ""
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "nama": "One Ok Rock",
-      "foto": "",
+      "foto": "/img/artis/one-ok-rock.webp",
       "keterangan": ""
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "nama": "the GazettE",
-      "foto": "",
+      "foto": "/img/artis/the-gazette.webp",
       "keterangan": ""
     },
     {
