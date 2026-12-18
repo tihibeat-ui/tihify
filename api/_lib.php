@@ -28,6 +28,7 @@ function db(): PDO {
   $pdo->exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)");
   isi_awal($pdo);
   migrasi_gantungan_ready($pdo);
+  migrasi_banner_larc($pdo);
   return $pdo;
 }
 
@@ -124,5 +125,32 @@ function migrasi_gantungan_ready(PDO $pdo): void {
   } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     error_log('Migrasi larc_ready_v1 gagal: ' . $e->getMessage());
+  }
+}
+
+function migrasi_banner_larc(PDO $pdo): void {
+  if ($pdo->query("SELECT 1 FROM meta WHERE k='larc_banner_v1'")->fetchColumn()) return;
+  $pdo->beginTransaction();
+  try {
+    if ($pdo->exec("INSERT OR IGNORE INTO meta(k,v) VALUES ('larc_banner_v1','1')")) {
+      $row = $pdo->query("SELECT data, versi FROM isi WHERE kunci='slides'")->fetch(PDO::FETCH_ASSOC);
+      $data = json_decode($row['data'] ?? 'null');
+      foreach ($data->slides ?? [] as $item) {
+        if (($item->banner ?? '') !== '/img/produk/larc-35th-jakarta-2027.webp') continue;
+        if (($item->label ?? '') !== 'PRE-ORDER DIBUKA' || ($item->tombol ?? '') !== 'Ikut pre-order') continue;
+        $item->label = 'READY STOCK';
+        $item->tombol = 'Lihat koleksi';
+        $now = date('c');
+        $pdo->prepare("INSERT INTO riwayat(kunci,data,versi,waktu,oleh) VALUES ('slides',?,?,?,'larc_banner_v1')")
+            ->execute([$row['data'], $row['versi'], $now]);
+        $pdo->prepare("UPDATE isi SET data=?, versi=versi+1, diubah=?, oleh='larc_banner_v1' WHERE kunci='slides'")
+            ->execute([json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), $now]);
+        break;
+      }
+    }
+    $pdo->commit();
+  } catch (Throwable $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    error_log('Migrasi larc_banner_v1 gagal: ' . $e->getMessage());
   }
 }
