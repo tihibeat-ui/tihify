@@ -277,6 +277,15 @@
     $("#mDesc").textContent = p.deskripsi.replace(/^Kaos .*\n+/, "");
     $("#mPo").hidden = !p.preorder;
     $("#mPo").innerHTML = p.preorder ? `<b>PRE-ORDER</b>${esc(p.preorder)}` : "";
+    $("#mTikTok")?.remove();
+    if (p.tiktok?.startsWith("https://vt.tokopedia.com/")) {
+      const link = $("#mToko").cloneNode(false);
+      link.id = "mTikTok";
+      link.hidden = false;
+      link.href = p.tiktok;
+      link.textContent = "Beli di TikTok Shop";
+      $("#mToko").after(link);
+    }
     $("#mToko").hidden = !p.tokopedia;
     $("#mToko").href = p.tokopedia || S.tokopedia;
     $("#mAdd").textContent = p.preorder ? "+ Ikut Pre-order" : "+ Masukkan Keranjang";
